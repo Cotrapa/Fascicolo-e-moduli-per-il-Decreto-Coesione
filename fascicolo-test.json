@@ -1,0 +1,195 @@
+{
+ "app": "coesione-locale",
+ "version": 2,
+ "saved_at": "2026-12-15T10:00:00.000Z",
+ "anagrafica": {
+  "nome": "Mario",
+  "cognome": "Rossi (ESEMPIO)",
+  "cittadinanza": "Italiana",
+  "telefono": "+39 000 0000000",
+  "email": "mario.esempio@example.com",
+  "email2": "",
+  "indirizzo": "Via Esempio 1, 00000 Città di Esempio, Italia",
+  "lingua": "italiano",
+  "org": "",
+  "alt": "",
+  "corrisp": "a me"
+ },
+ "events": [
+  {
+   "id": 1,
+   "type": "naspi",
+   "date": "2024-11-04",
+   "protocol": "NASPI-EX/2024-0001234"
+  },
+  {
+   "id": 2,
+   "type": "cpi",
+   "date": "2024-11-12",
+   "dis_da": "2024-11-05",
+   "dis_a": "in corso",
+   "esito": "richiesta",
+   "protocol": "CPI-EX 778/2024"
+  },
+  {
+   "id": 3,
+   "type": "avvio",
+   "date": "2025-03-20",
+   "ateco": "EX 96.02.01 (attività di esempio)",
+   "protocol": ""
+  },
+  {
+   "id": 4,
+   "type": "domanda",
+   "date": "2025-04-15",
+   "numero": "EX-DC/2025-000123",
+   "sede": "Sede INPS di Esempio",
+   "protocol": "INPS.EX.0101.15/04/2025.0009876"
+  },
+  {
+   "id": 5,
+   "type": "protocollo",
+   "date": "2025-04-15",
+   "ente": "INPS (esempio)",
+   "oggetto": "Ricevuta automatica di protocollazione della domanda",
+   "protocol": "INPS.EX.0101.15/04/2025.0009876"
+  },
+  {
+   "id": 6,
+   "type": "durc",
+   "date": "2025-06-10",
+   "tipo": "richiesta",
+   "ente": "INPS (esempio)",
+   "protocol": "DURC-EX 55/2025"
+  },
+  {
+   "id": 7,
+   "type": "pec",
+   "date": "2025-07-21",
+   "sub": "aggiornamento",
+   "ente": "INPS Sede di Esempio",
+   "oggetto": "Richiesta di aggiornamento sullo stato dell'istruttoria della domanda",
+   "protocol": "PEC-EX-001"
+  },
+  {
+   "id": 8,
+   "type": "rigetto",
+   "date": "2025-09-18",
+   "motivo": "risulta mancante lo stato di disoccupazione alla data di avvio dell'attività",
+   "protocol": "INPS.EX.0101.18/09/2025.0014321"
+  },
+  {
+   "id": 9,
+   "type": "notifica",
+   "date": "2025-09-22",
+   "oggetto": "Provvedimento di rigetto ricevuto via PEC (copia nella casella certificata)",
+   "protocol": ""
+  },
+  {
+   "id": 10,
+   "type": "riesame",
+   "date": "2025-10-10",
+   "protocol": "RIES-EX/2025/0456"
+  },
+  {
+   "id": 11,
+   "type": "pec",
+   "date": "2025-11-03",
+   "sub": "accesso",
+   "ente": "INPS Sede di Esempio",
+   "oggetto": "Richiesta di copia degli atti dell'istruttoria, ai sensi della L. 241/1990",
+   "protocol": "ACC-EX-2025-77"
+  },
+  {
+   "id": 12,
+   "type": "risposta",
+   "date": "2025-12-02",
+   "ente": "INPS Sede di Esempio",
+   "oggetto": "Trasmessi parte degli atti; l'attestazione CPI risulta non acquisita",
+   "protocol": "INPS.EX.0101.02/12/2025.0019000"
+  },
+  {
+   "id": 13,
+   "type": "rigetto_riesame",
+   "date": "2026-01-14",
+   "motivo": "il riesame è respinto per le stesse ragioni del provvedimento iniziale",
+   "protocol": "INPS.EX.0101.14/01/2026.0001200"
+  },
+  {
+   "id": 14,
+   "type": "pec",
+   "date": "2026-01-30",
+   "sub": "autotutela",
+   "ente": "INPS Direzione Regionale (esempio)",
+   "oggetto": "Richiesta di autotutela con allegata attestazione CPI",
+   "protocol": "AUT-EX-2026-12"
+  },
+  {
+   "id": 15,
+   "type": "pec",
+   "date": "2026-02-27",
+   "sub": "sollecito",
+   "ente": "INPS Direzione Regionale (esempio)",
+   "oggetto": "Sollecito e diffida a rispondere entro 30 giorni",
+   "protocol": ""
+  },
+  {
+   "id": 16,
+   "type": "pec",
+   "date": "2026-03-20",
+   "sub": "sostitutivo",
+   "ente": "Titolare del potere sostitutivo INPS (esempio)",
+   "oggetto": "Istanza di intervento per mancata risposta",
+   "protocol": "SOST-EX-2026-3"
+  },
+  {
+   "id": 17,
+   "type": "rimedio",
+   "date": "2026-04-22",
+   "ente": "Autorità giudiziaria di esempio",
+   "oggetto": "Valutazione di un ricorso in corso con un professionista; nessun atto ancora depositato",
+   "protocol": ""
+  },
+  {
+   "id": 18,
+   "type": "segnalazione",
+   "date": "2026-04-10",
+   "route": "fse",
+   "protocol": "PC-EX/2026/45",
+   "esito": "in attesa"
+  },
+  {
+   "id": 19,
+   "type": "segnalazione",
+   "date": "2026-05-05",
+   "route": "peti",
+   "protocol": "PETI-EX-2026-0099",
+   "esito": "ricevuto"
+  },
+  {
+   "id": 20,
+   "type": "dichiarazione",
+   "date": "2026-05-12",
+   "fonte": "Consulente del lavoro (esempio)",
+   "oggetto": "Conferma che lo stato di disoccupazione risultava dal 05/11/2024",
+   "protocol": ""
+  },
+  {
+   "id": 21,
+   "type": "altro",
+   "date": "2026-06-01",
+   "titolo": "Colloquio telefonico con l'URP",
+   "oggetto": "Indicato di attendere l'esito dell'autotutela; nessun numero di riferimento rilasciato",
+   "protocol": ""
+  }
+ ],
+ "nextId": 22,
+ "statusOverride": "",
+ "issues": [
+  "disoccupazione",
+  "date"
+ ],
+ "facts": "",
+ "factsEdited": false,
+ "documents": []
+}

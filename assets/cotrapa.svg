@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Co.Tra.Pa. Comitato civico nazionale, difesa e trasparenza">
+<defs><path id="arcTop" d="M 38,150 A 112,112 0 0 1 262,150"/><path id="arcBot" d="M 28,150 A 122,122 0 0 0 272,150"/></defs>
+<g fill="none" stroke="#2340d4"><circle cx="150" cy="150" r="140" stroke-width="4"/><circle cx="150" cy="150" r="96" stroke-width="1.5"/></g>
+<g font-family="Courier Prime, Courier New, monospace" font-size="13" font-weight="700" fill="#2340d4" letter-spacing="1.6">
+<text><textPath href="#arcTop" startOffset="50%" text-anchor="middle">COMITATO CIVICO NAZIONALE</textPath></text>
+<text><textPath href="#arcBot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">DIFESA E TRASPARENZA</textPath></text>
+</g>
+<g transform="rotate(-4 150 150)"><rect x="82" y="128" width="136" height="44" fill="#fff" stroke="#2340d4" stroke-width="2.5"/>
+<text x="150" y="157" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="22" fill="#2340d4" letter-spacing="1">CO·TRA·PA</text></g>
+</svg>

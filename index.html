@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Coesione · Fascicolo e moduli (locale)</title>
+<style>
+ 
+ :root{--paper:#f1efe4;--sheet:#fff;--band:#fbf9ef;--ink:#1a1a1a;--mute:#5c5a50;--blue:#2340d4;--yellow:#ffe14d;--line:2px solid var(--ink);--faint:#d8d4c2;
+  --blu:var(--blue);--blu-s:#1a2fa3;--testo:var(--ink);--grigio:var(--mute);--bordo:var(--faint);--sfondo:var(--band);--ok:#1b7a3d;--warn:#a66300;--err:#c0262d;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;--mono:"Courier Prime","Courier New",monospace;
+  font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6}
+ *{box-sizing:border-box}
+ body{margin:0;padding:16px}
+ .page{width:100%;max-width:980px;margin:0 auto;background:var(--sheet);border:var(--line)}
+ .mono,.hint-m,#mod_bar .hint{font-family:var(--mono)}
+ .mono{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+ .hl{background:var(--yellow);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ header.top{display:grid;grid-template-columns:1.6fr 1fr;border-bottom:var(--line)}
+ header.top .hmain{padding:30px 32px 28px;border-right:var(--line)}
+ header.top h1{font-weight:900;font-size:clamp(34px,6vw,60px);line-height:1;letter-spacing:-.03em;margin:12px 0 14px}
+ header.top .s{max-width:46ch;color:var(--mute);font-size:1rem}
+ header.top .hside{display:grid;place-items:center;padding:20px;background:repeating-linear-gradient(135deg,#fff 0 10px,#f4f2e8 10px 11px)}
+ .stamp{width:min(100%,240px);height:auto;transform:rotate(-4deg)}
+ main{padding:0 32px 36px}
+ h1,h2{color:var(--ink);font-weight:900;line-height:1.15;letter-spacing:-.01em}
+ h2{font-size:1.55rem;margin:1.7rem 0 .5rem}
+ label{display:block;margin:18px 0 4px;font-weight:800;font-size:.88rem;color:var(--ink)}
+ input,select,textarea{width:100%;padding:9px 10px;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:var(--line);border-radius:0}
+ textarea{min-height:110px}
+ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+ input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);vertical-align:middle}
+ input[type=file]{border:0;padding:6px 0;background:transparent;font-size:.9rem}
+ input[type=file]::file-selector-button{margin:0 12px 0 0;padding:8px 16px;font:inherit;font-weight:800;font-size:.9rem;border:var(--line);border-radius:0;background:#fff;color:var(--ink);cursor:pointer}
+ input[type=file]::file-selector-button:hover{background:var(--yellow)}
+ .note{background:var(--band);border:var(--line);border-left:8px solid var(--warn);padding:12px 16px;font-size:.92rem;margin:14px 0}
+ .note.ok{border-left-color:var(--ok)}
+ button{padding:11px 22px;margin:8px 8px 0 0;font:inherit;font-size:.95rem;font-weight:800;border:var(--line);background:var(--ink);color:#fff;cursor:pointer;border-radius:0}
+ button:hover{background:var(--blue);border-color:var(--blue)}
+ button.sec{background:#fff;color:var(--ink)} button.sec:hover{background:var(--yellow);border-color:var(--ink);color:var(--ink)}
+ button.sm{padding:3px 12px;font-size:.8rem}
+ a.btn{display:inline-block;padding:11px 22px;margin:8px 8px 0 0;font-weight:800;font-size:.95rem;border:var(--line);background:var(--ink);color:#fff;text-decoration:none}
+ a.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+ a.btn.off{opacity:.4;pointer-events:none}
+ dialog{border:var(--line);border-radius:0;padding:22px 26px;width:min(520px,92vw);box-shadow:8px 8px 0 var(--ink)} dialog::backdrop{background:rgba(26,26,26,.55)}
+ .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:16px 0 0} .toolbar button{margin:0}
+ nav#tabs{display:flex;flex-wrap:wrap;background:var(--band);border-bottom:var(--line)}
+ nav#tabs button{margin:0;border:0;border-right:var(--line);background:transparent;color:var(--ink);padding:12px 20px;font-size:.95rem}
+ nav#tabs button:hover{background:var(--yellow);color:var(--ink)}
+ nav#tabs button.on{background:var(--yellow);color:var(--ink)}
+ .addrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} .addrow button{margin:0}
+ .filerow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0} .filerow select{width:auto;max-width:100%}
+ .cr{padding:6px 0;border-bottom:1px solid var(--faint);font-size:.93rem} .cr b{color:var(--blue);font-family:var(--mono)}
+ .gengrp{margin:26px 0 4px;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+ .gen{display:block;width:100%;text-align:left;margin:8px 0 0;padding:12px 16px;background:#fff;color:var(--ink);border:var(--line);border-left:10px solid var(--ink)}
+ .gen:hover{background:var(--band);border-color:var(--ink);border-left-color:var(--blue);color:var(--ink)}
+ .gen.on{border-left-color:var(--blue);background:var(--yellow);border-color:var(--ink)}
+ .gen small{display:block;font-weight:400;color:var(--mute)} .gen.on small{color:var(--ink)}
+ .gendet{border:var(--line);border-top:0;border-left:10px solid var(--blue);padding:6px 18px 18px;background:#fff} .gendet h2{margin-top:18px}
+ .prev{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--band);border:var(--line);padding:16px 18px;font-family:var(--mono);font-size:.88rem;line-height:1.6;margin:8px 0 12px}
+ #mod_bar{margin:10px 0 14px}#mod_bar .note{margin-bottom:8px}
+ .hint{font-weight:400;color:var(--mute);font-size:.86rem}
+ .err{color:var(--err);font-size:.86rem;margin-top:4px;font-weight:700}
+ pre{white-space:pre-wrap;word-wrap:break-word;background:var(--band);border:var(--line);padding:14px 16px;font-family:var(--mono);font-size:.9rem}
+ .card{background:#fff;border:var(--line);padding:14px 18px;margin:16px 0}
+ .card h2{margin-top:.2rem}
+ .card.ev{background:#dcd7bd;border-left:10px solid var(--ink);padding:16px 20px 18px}
+ .evtoggle{background:none;border:0;padding:4px 0;margin:0;color:inherit;font:inherit;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0}
+ .evtoggle:hover{background:none;border:0}
+ .evtoggle:hover .evname{text-decoration:underline}
+ .evtoggle .arrow{color:var(--ink);font-size:1.1rem;width:1em}
+ .evbody{margin-top:10px}
+ .evbody[hidden]{display:none}
+ .card.ev .evname{color:var(--blue);font-size:1.08rem}
+ .card.ev label{color:var(--ink)}
+ .card.ev .hint{color:#3f3d33}
+ .card.ev input:not([type=file]),.card.ev select,.card.ev textarea{background:#fff}
+ .card.ev button.sec{background:#fff}
+ .card.ev .filerow,.card.ev .cr{border-color:#a9a58c}
+ .sec-title{margin:28px 0 4px;font-family:var(--mono);font-weight:700;font-size:.85rem;letter-spacing:.08em;color:var(--ink);border-bottom:var(--line);padding-bottom:6px;text-transform:uppercase}
+ .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ section{display:none} section.on{display:block}
+ a{color:var(--blue)} a:hover{background:var(--yellow);color:var(--ink)}
+ code{background:var(--band);border:1px solid var(--faint);padding:1px 5px;font-family:var(--mono);font-size:.85em}
+ #summary .rs{background:#fff;border:var(--line);border-top:8px solid var(--blue);padding:16px 22px 14px;margin:18px 0}
+ #summary .rs-warn{border-top-color:var(--yellow);background:#fffbe0}
+ #summary .rs h3{margin:0 0 10px;font-size:1.2rem;font-weight:900;color:var(--ink)}
+ #summary .rs h4{margin:18px 0 6px;font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+ #summary dl.kv{display:grid;grid-template-columns:260px 1fr;gap:0 20px;margin:0}
+ #summary dl.kv dt{color:var(--mute);font-size:.88rem;padding:7px 0;border-bottom:1px solid var(--faint)}
+ #summary dl.kv dd{margin:0;padding:7px 0;border-bottom:1px solid var(--faint);overflow-wrap:anywhere}
+ #summary dl.kv dt:nth-last-child(2),#summary dl.kv dd:last-child{border-bottom:0}
+ #summary ul.chk{list-style:none;margin:8px 0 0;padding:0}
+ #summary ul.chk li{position:relative;padding:6px 0 6px 28px}
+ #summary ul.chk li:before{content:"";position:absolute;left:4px;top:11px;width:11px;height:11px;border:2px solid var(--ink);background:var(--yellow)}
+ #summary p.nota{margin:0 0 8px} #summary p.txt{margin:6px 0}
+ #summary .prow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--faint)}
+ #summary .prow:last-child{border-bottom:0}
+ .badge{display:inline-block;white-space:nowrap;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border:2px solid var(--ink)}
+ .b-warn{background:var(--yellow);color:var(--ink)}.b-mute{background:#fff;color:var(--mute);border-color:var(--faint)}.b-ok{background:#d6f0dc;color:#0b5a2d}.b-stato{background:var(--blue);border-color:var(--blue);color:#fff;font-size:.8rem;padding:3px 12px}
+ .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+ .chip{background:var(--band);border:var(--line);padding:4px 12px;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+ @media(max-width:560px){#summary dl.kv{grid-template-columns:1fr}#summary dl.kv dt{border:0;padding-bottom:0}}
+ @media(max-width:760px){main{padding:0 18px 28px}header.top{grid-template-columns:1fr}header.top .hmain{padding:22px 18px;border-right:0;border-bottom:var(--line)}header.top .hside{padding:14px}.stamp{width:150px}nav#tabs button{border-bottom:var(--line)}}
+ #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:92%;padding:12px 20px;border:var(--line);background:var(--yellow);color:var(--ink);font-weight:800;font-size:.95rem;display:none;z-index:9;box-shadow:5px 5px 0 var(--ink)}
+ #toast.err{background:var(--err);color:#fff} #toast.on{display:block}
+ footer{padding:14px 32px;border-top:var(--line);background:var(--band);color:var(--mute);font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="hmain"><span class="mono">Decreto Coesione · strumento locale</span><h1>Fascicolo e <span class="hl">moduli.</span></h1><div class="s">Ordina la tua pratica e compila i moduli ufficiali. Tutto resta nel tuo browser.</div></div><div class="hside" aria-hidden="true"><svg class="stamp" viewBox="0 0 300 300" role="img" aria-label="Co.Tra.Pa. Comitato civico nazionale, difesa e trasparenza"><defs><path id="arcTop" d="M 38,150 A 112,112 0 0 1 262,150"/><path id="arcBot" d="M 28,150 A 122,122 0 0 0 272,150"/></defs><g fill="none" stroke="#2340d4"><circle cx="150" cy="150" r="140" stroke-width="4"/><circle cx="150" cy="150" r="96" stroke-width="1.5"/></g><g font-family="Courier Prime, Courier New, monospace" font-size="13" font-weight="700" fill="#2340d4" letter-spacing="1.6"><text><textPath href="#arcTop" startOffset="50%" text-anchor="middle">COMITATO CIVICO NAZIONALE</textPath></text><text><textPath href="#arcBot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">DIFESA E TRASPARENZA</textPath></text></g><g transform="rotate(-4 150 150)"><rect x="82" y="128" width="136" height="44" fill="#fff" stroke="#2340d4" stroke-width="2.5"/><text x="150" y="157" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="22" fill="#2340d4" letter-spacing="1">CO·TRA·PA</text></g></svg></div></header>
+<nav id="tabs"></nav>
+<main>
+
+<div class="toolbar"><button type="button" id="top_load">Carica fascicolo salvato</button><button type="button" class="sec" id="top_save">Salva su file</button></div>
+<div id="toast" role="status"></div>
+
+<section id="t-dati"><div id="personali"></div></section>
+
+<section id="t-doc">
+ <h2>Eventi della pratica</h2>
+ <div id="eventi"></div>
+</section>
+
+<section id="t-riep"><h2>Riepilogo del fascicolo</h2><div id="summary"></div></section>
+
+<section id="t-moduli">
+ <h2>Generazione documenti</h2>
+ <p class="hint">Scegli il documento da generare: compare il form con i campi extra da completare. Tutto si compila dagli eventi e dall'anagrafica e si aggiorna da solo.</p>
+ <div id="mod_bar"></div>
+ <div id="gen_list"></div>
+ <div id="gen_hold">
+ <div id="moduli"></div>
+ <div id="facts_box" hidden>
+  <h2>Testo dei fatti</h2>
+  <p class="hint">Generato dai dati e usato dentro i moduli. Se lo modifichi qui, i campi non ancora toccati si aggiornano.</p>
+  <button class="sec" id="regen" type="button">Rigenera dai dati</button>
+  <textarea id="facts" style="min-height:160px"></textarea>
+ </div>
+ <div class="card" id="gen_dossier" hidden><b>Fascicolo completo</b> — cronologia completa, sintesi dei fatti, elenco e copie degli allegati uniti in un solo PDF
+  <div><button id="mk_dossier" type="button">Scarica PDF</button></div></div>
+ </div>
+</section>
+
+
+<section id="t-salva">
+ <h2>Salva e riprendi</h2>
+ <p>Salva i dati in un file sul tuo dispositivo per riprenderli in seguito. Il file contiene anche la tua anagrafica e i dati degli eventi: conservalo con cura. I documenti allegati non sono inclusi, vanno ricaricati.</p>
+ <button id="save" type="button">Salva su file</button>
+ <label for="load">Carica un file salvato</label><input type="file" id="load" accept="application/json">
+ <div class="err" id="load_err"></div>
+ <h2>Azzera</h2><button class="sec" id="reset" type="button">Cancella tutto da questa pagina</button>
+</section>
+
+</main>
+<footer>Strumento indipendente, non ufficiale e non collegato ad alcuna pubblica amministrazione. Dati e file restano sul tuo dispositivo.</footer>
+</div>
+<script src="src/pdf-lib.min.js"></script>
+<script src="src/jszip.min.js"></script>
+<script src="src/logic.js"></script>
+<script>
+"use strict";
+const C=Coesione, core=C.core;
+const $=s=>document.querySelector(s);
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k==="on")for(const[ev,fn]of Object.entries(v))e.addEventListener(ev,fn);else if(k==="text")e.textContent=v;else e.setAttribute(k,v);}for(const k of kids)e.append(k);return e;}
+const S={data:{},events:[],nextId:1,statusOverride:"",issues:[],docs:[],facts:"",factsEdited:false};
+const isoDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||"");
+const show=v=>isoDate(v)?v.split("-").reverse().join("/"):(v??"");
+const TABS=[["dati","1. Dati"],["doc","2. Eventi"],["riep","3. Riepilogo"],["moduli","4. Generazione documenti"],["salva","Salva"]];
+function openTab(id){
+ for(const[k]of TABS){$("#t-"+k).classList.toggle("on",k===id);$("#tab-"+k).classList.toggle("on",k===id);}
+ if(id==="doc")buildEvents();if(id==="riep")renderSummary();if(id==="moduli"){if(!S.factsEdited&&!S.facts)S.facts=draftFacts();$("#facts").value=S.facts;renderModuli();}
+ window.scrollTo(0,0);
+}
+for(const[k,l]of TABS)$("#tabs").append(h("button",{id:"tab-"+k,type:"button",text:l,on:{click:()=>openTab(k)}}));
+const realDate=v=>!!v&&!/non|verificare/i.test(v);
+const PROTO=[
+ {k:"application_protocol",lab:"Protocollo della domanda",anchor:"Data della domanda: ",sec:"Domanda e stato",show:()=>true},
+ {k:"rejection_protocol",lab:"Protocollo del rigetto",anchor:"Comunicazione del rigetto: ",sec:"Domanda e stato",show:()=>true},
+ {k:"review_protocol",lab:"Protocollo del riesame",anchor:"Presentazione del riesame: ",sec:"Azioni già svolte",show:d=>realDate(d.review_date)},
+ {k:"access_protocol",lab:"Protocollo dell'accesso agli atti",anchor:"Richiesta di accesso agli atti: ",sec:"Azioni già svolte",show:d=>realDate(d.access_date)},
+];
+const ISSUE_PRIORITY=["disoccupazione","attivita","date","attesa","altro"];
+function setIssues(list){
+ S.issues=ISSUE_PRIORITY.filter(c=>list.includes(c));
+ if(S.issues.length)S.data.issue=S.issues[0];else delete S.data.issue;
+}
+function issueBlock(w,f){
+ w.append(h("label",{text:"Quali problemi riscontri? (puoi sceglierne più di uno)"}));
+ for(const[label,code]of f.choices){
+  const cb=h("input",{type:"checkbox",id:"issue_"+code,style:"width:auto"});cb.checked=S.issues.includes(code);
+  cb.addEventListener("change",()=>{const set=new Set(S.issues);cb.checked?set.add(code):set.delete(code);setIssues([...set]);onEvents(false);});
+  w.append(h("label",{class:"row",style:"font-weight:400;margin:4px 0"},cb,document.createTextNode(label)));
+ }
+}
+const PEC_SUB=[["","— scegli —"],["accesso","Accesso agli atti"],["aggiornamento","Richiesta di aggiornamento sull'istruttoria"],["sostitutivo","Potere sostitutivo"],["autotutela","Autotutela"],["sollecito","Sollecito / diffida"],["altra","Altra PEC"]];
+const ROUTES=[["peti","Petizione al Parlamento europeo"],["fse","Reclamo al Punto Carta FSE+"],["commissione","Denuncia alla Commissione europea"],["ignoto","Altro / non so"]];
+const ESITI=[["","— scegli —"],["in attesa","In attesa"],["ricevuto","Ricevuto"],["chiuso","Chiuso"],["ignoto","Non so"]];
+const EVT={
+ domanda:{label:"Domanda Decreto Coesione (incentivo INPS)",kind:"domanda",dl:"Data di presentazione",f:[["numero","Numero della domanda (qualsiasi testo)"],["sede","Sede INPS"]]},
+ naspi:{label:"Richiesta NASpI / DIS-COLL (equivale alla DID)",kind:"altro",dl:"Data della richiesta",f:[]},
+ cpi:{label:"Incontro / attestazione CPI",kind:"cpi",dl:"Data dell'incontro o dell'attestazione",f:[["dis_da","Disoccupazione risultante dal CPI da (GG/MM/AAAA)","date"],["dis_a","fino a (GG/MM/AAAA, «in corso» o «non so»)","date"],["esito","Attestazione o rettifica CPI","select",[["","— scegli —"],["disponibile","Disponibile"],["richiesta","Richiesta, in attesa"],["no","Nessuna attestazione"]]]]},
+ avvio:{label:"Avvio dell'attività",kind:"avvio",dl:"Data di avvio",f:[["ateco","Attività / codice ATECO"]]},
+ accoglimento:{label:"Accoglimento della domanda",kind:"domanda",dl:"Data di comunicazione dell'accoglimento",f:[]},
+ durc:{label:"DURC (regolarità contributiva)",kind:"durc",dl:"Data",f:[["tipo","Cosa è successo","select",[["","— scegli —"],["richiesta","Richiesta DURC"],["regolare","DURC ricevuto: regolare"],["irregolare","DURC ricevuto: irregolare"]]],["ente","Chi l'ha richiesto / emesso"]]},
+ disposizione:{label:"Disposizione di pagamento",kind:"disposizione",dl:"Data della disposizione",f:[["importo","Importo (facoltativo)"]]},
+ accredito:{label:"Accredito (ricevuto o mancato)",kind:"accredito",dl:"Data dell'accredito o della verifica",f:[["esito","Esito","select",[["","— scegli —"],["ricevuto","Accredito ricevuto"],["non ricevuto","Accredito non ricevuto"]]],["importo","Importo (facoltativo)"]]},
+ notifica:{label:"Notifica / presa di conoscenza di un atto",kind:"notifica",dl:"Data di comunicazione o conoscenza",f:[["oggetto","Quale atto, e come l'hai ricevuto (PEC, posta, portale…)","area"]]},
+ protocollo:{label:"Protocollazione / ricevuta automatica",kind:"protocollo",dl:"Data",f:[["ente","Ente che ha protocollato"],["oggetto","Cosa è stato protocollato","area"]]},
+ dichiarazione:{label:"Dichiarazione di fatti conosciuti",kind:"dichiarazione",dl:"Data della dichiarazione",f:[["fonte","Fonte (chi ha dichiarato, o come lo sai)"],["oggetto","Fatto dichiarato","area"]]},
+ rimedio:{label:"Altro rimedio nazionale (ricorso, giudice, mediazione…)",kind:"rimedio",dl:"Data",f:[["ente","Autorità o sede"],["oggetto","Cosa è stato chiesto e a che punto è","area"]]},
+ rigetto:{label:"Rigetto della domanda",kind:"rigetto",dl:"Data di comunicazione del rigetto",f:[["motivo","Motivo del rigetto (come scritto nell'atto)","area"]]},
+ riesame:{label:"Riesame",kind:"riesame",dl:"Data di presentazione",f:[]},
+ rigetto_riesame:{label:"Rigetto del riesame",kind:"riscontro",dl:"Data di comunicazione",f:[["motivo","Motivo (come scritto nell'atto)","area"]]},
+ pec:{label:"PEC",kind:"pec",dl:"Data di invio",f:[["sub","Tipo di PEC","select",PEC_SUB],["ente","Destinatario"],["oggetto","Oggetto / contenuto","area"]]},
+ risposta:{label:"Risposta ricevuta",kind:"riscontro",dl:"Data della risposta",f:[["ente","Da chi"],["oggetto","Contenuto pertinente","area"]]},
+ segnalazione:{label:"Segnalazione precedente (PETI, Punto Carta, Commissione)",kind:"precedente",dl:"Data della segnalazione",f:[["route","Strada","select",[["","— scegli —"],...ROUTES]],["esito","Esito","select",ESITI]]},
+ altro:{label:"Altro evento",kind:"altro",dl:"Data",f:[["titolo","Titolo dell'evento"],["oggetto","Descrizione","area"]]},
+};
+const subLabel=v=>(PEC_SUB.find(x=>x[0]===v)||[])[1]||"";
+const routeLabel=v=>(ROUTES.find(x=>x[0]===v)||[])[1]||v||"";
+function evLabel(e){if(e.type==="pec")return"PEC"+(e.sub?" - "+subLabel(e.sub):"");if(e.type==="altro"&&e.titolo)return e.titolo;return EVT[e.type].label;}
+function defKind(e){if(e.type==="pec"){if(e.sub==="accesso")return"accesso";if(e.sub==="autotutela")return"autotutela";}return EVT[e.type].kind;}
+function evText(e){
+ const p=e.protocol?` (prot. ${e.protocol})`:"",mot=e.motivo?` - motivo: «${e.motivo}»`:"";
+ switch(e.type){
+  case"domanda":return`Presentazione della domanda INPS${e.numero?" n. "+e.numero:""}${e.sede?` (sede ${e.sede})`:""}${p}`;
+  case"naspi":return`Richiesta NASpI/DIS-COLL (equivalente alla DID)${p}`;
+  case"cpi":{const x=[];if(realDate(e.dis_da))x.push("disoccupazione dal "+show(e.dis_da)+(!e.dis_a||/non so/i.test(e.dis_a)?"":/in corso/i.test(e.dis_a)?", ancora in corso":" al "+show(e.dis_a)));
+   const es={disponibile:"attestazione o rettifica disponibile",richiesta:"attestazione o rettifica richiesta, in attesa",no:"nessuna attestazione"}[e.esito];if(es)x.push(es);
+   return`Incontro/attestazione CPI${x.length?": "+x.join("; "):""}${p}`;}
+  case"avvio":return`Avvio dell'attività${e.ateco?" ("+e.ateco+")":""}${p}`;
+  case"accoglimento":return`Accoglimento della domanda${p}`;
+  case"durc":return`DURC${{richiesta:": richiesta",regolare:": ricevuto, regolare",irregolare:": ricevuto, irregolare"}[e.tipo]||""}${e.ente?" ("+e.ente+")":""}${p}`;
+  case"disposizione":return`Disposizione di pagamento${e.importo?" di "+e.importo:""}${p}`;
+  case"accredito":return`Accredito${e.esito?": "+e.esito:""}${e.importo?" ("+e.importo+")":""}${p}`;
+  case"notifica":return`Notifica o presa di conoscenza di un atto${e.oggetto?": "+e.oggetto:""}${p}`;
+  case"protocollo":return`Protocollazione${e.ente?" da "+e.ente:""}${e.oggetto?": "+e.oggetto:""}${p}`;
+  case"dichiarazione":return`Dichiarazione di fatti${e.fonte?" (fonte: "+e.fonte+")":""}${e.oggetto?": "+e.oggetto:""}${p}`;
+  case"rimedio":return`Rimedio nazionale${e.ente?" - "+e.ente:""}${e.oggetto?": "+e.oggetto:""}${p}`;
+  case"rigetto":return`Comunicazione del rigetto${mot}${p}`;
+  case"riesame":return`Presentazione del riesame${p}`;
+  case"rigetto_riesame":return`Rigetto del riesame${mot}${p}`;
+  case"pec":return`${evLabel(e)}${e.ente?" a "+e.ente:""}${e.oggetto?": "+e.oggetto:""}${p}`;
+  case"risposta":return`Risposta ricevuta${e.ente?" da "+e.ente:""}${e.oggetto?": "+e.oggetto:""}${p}`;
+  case"segnalazione":return`Segnalazione precedente: ${routeLabel(e.route)||"strada non indicata"}${e.protocol?` (rif. ${e.protocol})`:""}${e.esito?" - esito: "+e.esito:""}`;
+  default:return`${e.titolo||"Evento"}${e.oggetto?": "+e.oggetto:""}${p}`;
+ }
+}
+function deriveData(){
+ const d={},ev=S.events,by=(a,b)=>(a.date||"")<(b.date||"")?-1:(a.date||"")>(b.date||"")?1:0;
+ const first=t=>ev.filter(e=>e.type===t).sort(by)[0],last=(t,f)=>ev.filter(e=>e.type===t&&(!f||f(e))).sort(by).pop();
+ const set=(k,v)=>{if(v!==undefined&&v!==null&&String(v).trim()!=="")d[k]=typeof v==="string"?v.trim():v;};
+ const dom=first("domanda");if(dom){set("application_number",dom.numero);set("office",dom.sede);set("application_date",dom.date);set("application_protocol",dom.protocol);}
+ const rig=last("rigetto");if(rig){set("rejection_date",rig.date||"non so");set("reason",rig.motivo||"da verificare");set("rejection_protocol",rig.protocol);}
+ const rie=last("riesame");if(rie){set("review_date",rie.date||"non so");set("review_protocol",rie.protocol);}
+ const aut=last("pec",e=>e.sub==="autotutela");if(aut){set("autotutela_date",aut.date||"non so");set("autotutela_protocol",aut.protocol);}
+ const acc=last("pec",e=>e.sub==="accesso");if(acc){set("access_date",acc.date||"non so");set("access_protocol",acc.protocol);}
+ const av=last("avvio");if(av)set("business_start",av.date);
+ const na=last("naspi");if(na){d.naspi_request="si";set("naspi_date",na.date);set("naspi_protocol",na.protocol);}
+ const cp=last("cpi");if(cp){set("unemployment_from",cp.dis_da);set("unemployment_to",cp.dis_a);set("cpi_correction",cp.esito);}
+ const ri=last("risposta");if(ri)set("latest_reply",[ri.ente,ri.oggetto].filter(Boolean).join(": "));
+ d.status=S.statusOverride==="accolta"||last("accoglimento")?"accolta":last("rigetto_riesame")?"riesame_respinto":rie?"riesame_attesa":rig?"rigettata":dom?"domanda_attesa":"non_so";
+ if(S.issues.length)d.issue=S.issues[0];
+ S.data=d;
+}
+function syncDocs(){
+ for(const x of S.docs){if(!x.ev)continue;const e=S.events.find(y=>y.id===x.ev);if(!e)continue;
+  x.act_date=isoDate(e.date)?e.date:null;x.protocol=e.protocol||null;x.authority=e.ente||null;}
+}
+function onEvents(rebuild){
+ deriveData();syncDocs();
+ if(!S.factsEdited)S.facts=draftFacts();
+ if(rebuild)buildEvents();else renderCron();
+}
+function renderCron(){
+ const c=document.getElementById("cron");if(!c)return;
+ const{ev,und}=chronology();c.innerHTML="";
+ if(!ev.length&&!und.length){c.append(h("p",{class:"hint",text:"Aggiungi eventi: la cronologia si compone da sola."}));return;}
+ for(const e of ev)c.append(h("div",{class:"cr"},h("b",{text:show(e.date)}),document.createTextNode("  "+e.text)));
+ if(und.length){c.append(h("div",{class:"hint",text:"Senza data certa"}));for(const e of und)c.append(h("div",{class:"cr"},document.createTextNode((e.raw&&e.raw!=="-"?e.raw+"  ":"")+e.text)));}
+}
+function evField(e,k,label,type,opts){
+ const w=h("div"),id=`e${e.id}_${k}`,err=h("div",{class:"err"});w.append(h("label",{for:id,text:label}));let el;
+ if(type==="select"){el=h("select",{id});for(const[v,t]of opts)el.append(new Option(t,v));el.value=e[k]||"";
+  el.addEventListener("change",()=>{e[k]=el.value;onEvents(k==="sub"||k==="route");});}
+ else if(type==="date"){el=h("input",{id,type:"text",placeholder:"GG/MM/AAAA oppure «non so»"});el.value=show(e[k]);
+  el.addEventListener("change",()=>{const v=el.value.trim();err.textContent="";if(!v){delete e[k];onEvents(false);return;}
+   const p=core.parse({type:"date"},v);if(p.error){err.textContent=p.error;return;}e[k]=p.value;el.value=show(p.value);onEvents(false);});}
+ else{el=type==="area"?h("textarea",{id}):h("input",{id,type:"text"});if(type==="area")el.style.minHeight="70px";el.value=e[k]||"";
+  el.addEventListener("input",()=>{e[k]=el.value.slice(0,2000);onEvents(false);});}
+ w.append(el,err);return w;
+}
+function evFiles(e){
+ const box=h("div"),mine=S.docs.filter(x=>x.ev===e.id);
+ box.append(h("label",{text:"Documenti di questo evento (PDF, JPG o PNG, fino a 10 MB)"}));
+ for(const d of mine){
+  const sel=h("select",{"aria-label":"Tipo di documento"});for(const t of C.documentTypes)sel.append(new Option(t[1],t[0]));sel.value=d.kind;sel.addEventListener("change",()=>{d.kind=sel.value;});
+  box.append(h("div",{class:"filerow"},h("span",{class:"hint",text:`${d.name} · ${(d.size/1024).toFixed(0)} KB · SHA-256 ${d.hash.slice(0,12)}…`}),sel,
+   h("button",{type:"button",class:"sec sm",text:"Rimuovi file",on:{click:()=>{S.docs.splice(S.docs.indexOf(d),1);onEvents(true);}}})));
+ }
+ const err=h("div",{class:"err"}),ok=h("input",{type:"checkbox",style:"width:auto"}),file=h("input",{type:"file",accept:"application/pdf,image/jpeg,image/png"});
+ file.addEventListener("change",async()=>{
+  err.textContent="";const f=file.files[0];if(!f)return;
+  try{
+   if(!ok.checked)throw Error("Spunta prima la conferma di aver oscurato i dati superflui, poi scegli il file.");
+   if(f.size>10485760)throw Error("Il file supera 10 MB.");
+   const bytes=new Uint8Array(await f.arrayBuffer()),type=sniff(bytes);
+   if(!type)throw Error("Formato non supportato: usa un PDF, JPG o PNG valido.");
+   const hash=await hex(bytes);if(S.docs.some(x=>x.hash===hash))throw Error("Questa copia è già stata aggiunta.");
+   S.docs.push({kind:defKind(e),act_date:isoDate(e.date)?e.date:null,notification_date:null,protocol:e.protocol||null,authority:e.ente||null,group:null,state:"ricevuto_da_verificare",name:f.name,type,size:bytes.length,hash,bytes,ev:e.id});
+   onEvents(true);
+  }catch(x){err.textContent=x.message;file.value="";}
+ });
+ box.append(h("label",{class:"row",style:"font-weight:400"},ok,document.createTextNode("Ho oscurato i dati superflui di questa copia")),file,err);
+ return box;
+}
+const OPEN=new Set();
+function evCard(e){
+ const T=EVT[e.type],card=h("div",{class:"card ev"}),body=h("div",{class:"evbody"});
+ const arrow=h("span",{class:"arrow","aria-hidden":"true"});
+ const tg=h("button",{type:"button",class:"evtoggle"},arrow,h("b",{class:"evname",text:evLabel(e)}));
+ const setOpen=o=>{body.hidden=!o;tg.setAttribute("aria-expanded",o?"true":"false");arrow.textContent=o?"\u25BE":"\u25B8";if(o)OPEN.add(e.id);else OPEN.delete(e.id);};
+ tg.addEventListener("click",()=>setOpen(body.hidden));
+ card.append(h("div",{class:"row",style:"justify-content:space-between;align-items:center"},tg,
+  h("button",{type:"button",class:"sec sm",text:"Rimuovi evento",on:{click:()=>{if(!confirm("Rimuovere questo evento e i suoi file?"))return;S.events=S.events.filter(x=>x!==e);S.docs=S.docs.filter(x=>x.ev!==e.id);OPEN.delete(e.id);onEvents(true);}}})),body);
+ for(const[k,l,t,o]of T.f.filter(f=>f[0]==="sub"||f[0]==="route"))body.append(evField(e,k,l,t,o));
+ body.append(evField(e,"date",T.dl+" (GG/MM/AAAA, oppure «non so»)","date"));
+ for(const[k,l,t,o]of T.f.filter(f=>f[0]!=="sub"&&f[0]!=="route"))body.append(evField(e,k,l,t,o));
+ body.append(evField(e,"protocol",e.type==="segnalazione"?"Riferimento / numero di protocollo (qualsiasi testo)":"Numero di protocollo (qualsiasi testo, lascia vuoto se non c'è)","text"));
+ body.append(evFiles(e));
+ setOpen(OPEN.has(e.id));
+ return card;
+}
+function addEvent(type){const id=S.nextId++;S.events.push({id,type});OPEN.add(id);onEvents(true);const cs=document.querySelectorAll("#eventi .ev");if(cs.length)cs[cs.length-1].scrollIntoView({block:"center"});}
+function buildEvents(){
+ const box=$("#eventi");box.innerHTML="";
+ box.append(h("div",{class:"sec-title",text:"La tua pratica"}));
+ const w=h("div");issueBlock(w,core.fields.find(f=>f.k==="issue"));box.append(w);
+ const st=h("div");st.append(h("label",{for:"f_stato",text:"Stato della domanda"}));
+ const sel=h("select",{id:"f_stato"});for(const[v,t]of [["","Ricavato dagli eventi (rigetto, riesame…)"],["accolta","Accolta, attendo il pagamento"]])sel.append(new Option(t,v));sel.value=S.statusOverride;
+ sel.addEventListener("change",()=>{S.statusOverride=sel.value;onEvents(false);});st.append(sel);box.append(st);
+ box.append(h("div",{class:"sec-title",text:"Eventi"}));
+ box.append(h("p",{class:"hint",text:"Aggiungi gli eventi che ti riguardano: per ognuno puoi indicare data, numero di protocollo, dettagli e caricare il documento. La cronologia e i documenti da generare si compilano da soli. Gli eventi che non ti riguardano (per esempio NASpI o CPI) non vanno aggiunti."}));
+ for(const e of S.events)box.append(evCard(e));
+ const dlg=h("dialog",{id:"ev_dialog","aria-labelledby":"ev_dlg_t"});
+ const tsel=h("select",{id:"ev_type"});tsel.append(new Option("— scegli il tipo di evento —",""));
+ for(const k of Object.keys(EVT))tsel.append(new Option(EVT[k].label,k));
+ const derr=h("div",{class:"err"});
+ const go=h("button",{type:"button",text:"Aggiungi",on:{click:()=>{if(!tsel.value){derr.textContent="Scegli il tipo di evento.";return;}const t=tsel.value;dlg.close();addEvent(t);}}});
+ const no=h("button",{type:"button",class:"sec",text:"Annulla",on:{click:()=>dlg.close()}});
+ dlg.append(h("h2",{id:"ev_dlg_t",text:"Nuovo evento",style:"margin-top:0"}),h("label",{for:"ev_type",text:"Che cosa è successo?"}),tsel,derr,h("div",{},go,no));
+ const opener=h("button",{type:"button",id:"ev_add",text:"+ Aggiungi evento",on:{click:()=>{tsel.value="";derr.textContent="";dlg.showModal();tsel.focus();}}});
+ box.append(h("div",{style:"margin:14px 0"},opener),dlg);
+ box.append(h("div",{class:"sec-title",text:"Cronologia (si aggiorna da sola)"}),h("div",{id:"cron",class:"card"}));
+ renderCron();
+}
+function draftFacts(){
+ const d=S.data,get=k=>show(d[k]),has=k=>d[k]&&!/^(non so|non presentat|non richiesto|da verificare)/i.test(d[k]);
+ const out=[],ch=(k,c)=>core.fields.find(f=>f.k===k).choices.find(x=>x[1]===c)?.[0]??c;
+ if(has("application_number"))out.push(`Domanda INPS n. ${d.application_number}${has("application_date")?`, presentata il ${get("application_date")}`:""}${d.office?` (sede ${d.office})`:""}. Stato dichiarato: ${d.status?ch("status",d.status):"non indicato"}.`);
+ if(has("rejection_date"))out.push(`Il rigetto è stato comunicato il ${get("rejection_date")}${d.reason?`, con questo motivo: «${d.reason}»`:""}.`);
+ if(has("business_start"))out.push(`L'attività è stata avviata il ${get("business_start")}.`);
+ if(S.issues.length)out.push("Problemi segnalati: "+issueLabels().join("; ")+".");
+ if(d.naspi_request==="si")out.push(`È stata presentata richiesta di NASpI/DIS-COLL (equivalente alla DID)${has("naspi_date")?" il "+get("naspi_date"):""}.`);
+ const pr=[["application_protocol","protocollo della domanda"],["rejection_protocol","protocollo del rigetto"],["review_protocol","protocollo del riesame"],["access_protocol","protocollo della richiesta di accesso agli atti"],["naspi_protocol","protocollo della richiesta NASpI/DIS-COLL"]]
+  .filter(([k])=>d[k]&&(k==="naspi_protocol"?d.naspi_request==="si":PROTO.find(p=>p.k===k).show(d)));
+ if(pr.length)out.push("Numeri di protocollo: "+pr.map(([k,t])=>`${t} ${d[k]}`).join("; ")+".");
+ if((S.issues.includes("disoccupazione")||d.issue==="disoccupazione")&&has("unemployment_from"))out.push(`Secondo il CPI la disoccupazione risulta dal ${get("unemployment_from")}${has("unemployment_to")?`; fine: ${get("unemployment_to")}`:""}.${d.cpi_correction&&d.cpi_correction!=="no"?` Attestazione o rettifica CPI: ${ch("cpi_correction",d.cpi_correction)}.`:""}`);
+ if(has("review_date"))out.push(`Il riesame è stato presentato il ${get("review_date")}.`);
+ if(has("autotutela_date"))out.push(`La richiesta di autotutela è stata inviata il ${get("autotutela_date")}${has("autotutela_protocol")?` (protocollo ${d.autotutela_protocol})`:""}.`);
+ if(has("access_date"))out.push(`L'accesso agli atti è stato richiesto il ${get("access_date")}.`);
+ if(d.latest_reply&&!/^nessuna risposta$/i.test(d.latest_reply))out.push(`Ultima risposta ricevuta: ${d.latest_reply}`);
+ return out.join("\n\n");
+}
+const hex=async b=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b)),x=>x.toString(16).padStart(2,"0")).join("");
+function sniff(b){if(b[0]===37&&b[1]===80&&b[2]===68&&b[3]===70&&b[4]===45)return"application/pdf";if(b[0]===255&&b[1]===216&&b[2]===255)return"image/jpeg";
+ if(b[0]===137&&b[1]===80&&b[2]===78&&b[3]===71&&b[4]===13&&b[5]===10&&b[6]===26&&b[7]===10)return"image/png";return"";}
+function priorParsed(){return{ok:S.events.filter(x=>x.type==="segnalazione"&&x.route).map(e=>({route:e.route,date:isoDate(e.date)?e.date:"",reference:e.protocol||null,outcome:e.esito||"ignoto",status:"riferito"}))};}
+const issueLabels=()=>S.issues.map(c=>core.fields.find(f=>f.k==="issue").choices.find(x=>x[1]===c)[0]);
+const variants=()=>(S.issues.length?S.issues:[S.data.issue]).map(i=>({...S.data,issue:i}));
+function mergedChecklist(){
+ const texts=variants().map(v=>C.proofChecklist(v,S.docs).split("\n"));
+ return texts[0].map((line,i)=>texts.map(t=>t[i]).find(l=>l&&/da acquisire/.test(l))||line).join("\n");
+}
+function verifyBlock(){
+ const ev=core.evaluate(S.data,S.docs),missing=[];
+ for(const v of variants())for(const m of core.evaluate(v,S.docs).missing)if(!missing.includes(m))missing.push(m);
+ const d=S.data,lines=[ev.chronology];
+ if(d.naspi_request==="si"){
+  lines.push("• Verificare data e ricevuta della richiesta NASpI/DIS-COLL (equivale alla DID)");
+  if(isoDate(d.naspi_date)&&isoDate(d.business_start))lines.push(d.naspi_date<=d.business_start?"La richiesta NASpI/DIS-COLL risulta dichiarata prima o nello stesso giorno dell'avvio dell'attività.":"La richiesta NASpI/DIS-COLL risulta dichiarata dopo l'avvio dell'attività: verificare le date.");
+ }else if(d.naspi_request==="no")lines.push("• Nessuna richiesta NASpI/DIS-COLL dichiarata: verificare con il CPI la DID e lo stato di disoccupazione");
+ return "Da verificare\n"+[...lines,...missing.map(m=>"• "+m)].join("\n");
+}
+function summaryText(withProofs){
+ const parts=core.summary(S.data,false,S.docs,false).split("\n\n");
+ const d=S.data,naspi=d.naspi_request==="si"?"Sì"+(d.naspi_date?", il "+show(d.naspi_date):""):d.naspi_request==="no"?"No":d.naspi_request==="non so"?"Non so":"";
+ let out=parts.map(p=>{
+  if(p.startsWith("Da verificare\n"))return verifyBlock();
+  if(S.issues.length&&p.includes("Problema segnalato: "))p=p.replace(/^Problema segnalato: .*$/m,"Problemi segnalati: "+issueLabels().join("; "));
+  return p;});
+ if(naspi){
+  const line="Richiesta NASpI/DIS-COLL (equivale alla DID): "+naspi+(d.naspi_request==="si"&&d.naspi_protocol?", protocollo "+d.naspi_protocol:"");
+  const i=out.findIndex(p=>p.startsWith("Attività e requisiti\n"));
+  if(i>=0)out[i]+="\n"+line;else{const j=out.findIndex(p=>p.startsWith("Da verificare\n"));out.splice(j<0?out.length:j,0,"Attività e requisiti\n"+line);}
+ }
+for(const p of PROTO){
+  if(!d[p.k]||!p.show(d))continue;
+  const line=p.lab+": "+d[p.k],i=out.findIndex(x=>x.startsWith(p.sec+"\n"));
+  if(i<0){const j=out.findIndex(x=>x.startsWith("Da verificare\n"));out.splice(j<0?out.length:j,0,p.sec+"\n"+line);continue;}
+  const ls=out[i].split("\n"),a=ls.findIndex(x=>x.startsWith(p.anchor));
+  ls.splice(a<0?ls.length:a+1,0,line);out[i]=ls.join("\n");
+ }
+ if(withProofs)out.push(mergedChecklist());
+ return out.join("\n\n");
+}
+function renderSummary(){
+ const box=$("#summary");box.textContent="";
+ if(!S.data.application_number){box.append(h("p",{class:"hint",text:"Compila prima gli eventi nella scheda «2. Eventi»: serve almeno la domanda con il suo numero."}));return;}
+ const dash=t=>String(t).replace(/\s[—–]\s/g,", ").replace(/[—–]/g,"-");
+ const BADGE={"da acquisire":["b-warn","Da acquisire"],"se pertinente":["b-mute","Se pertinente"],"acquisito":["b-ok","Acquisito"],"allegato":["b-ok","Allegato"]};
+ const blocks=summaryText(true).split("\n\n").filter(x=>x.trim()&&x.trim()!=="Riepilogo del fascicolo");
+ const card=(title,cls)=>{const c=h("div",{class:"rs "+(cls||"")});c.append(h("h3",{text:title}));box.append(c);return c;};
+ let proofs=null,cur=null;
+ for(const b of blocks){
+  const L=b.split("\n"),title=L[0],rest=L.slice(1);
+  if(title==="Prove del fascicolo"){proofs=card("Prove del fascicolo");continue;}
+  if(proofs&&rest.length&&rest.every(l=>l.startsWith("• "))&&rest.some(l=>/ — /.test(l))){
+   proofs.append(h("h4",{text:title}));
+   const t=h("div",{class:"prow-wrap"});
+   for(const l of rest){const m=l.slice(2).split(" — ");const st=(m[2]||"").trim().toLowerCase();const bd=BADGE[st]||["b-mute",m[2]||""];
+    const r=h("div",{class:"prow"});r.append(h("span",{class:"pl",text:dash(m[1]||m[0])}),h("span",{class:"badge "+bd[0],text:bd[1]}));t.append(r);}
+   proofs.append(t);continue;}
+  if(title.startsWith("Atti riferiti")||title.startsWith("Precedenti segnalazioni")){continue;}
+  const warn=title==="Da verificare";
+  const c=card(title,warn?"rs-warn":"");
+  const dl=h("dl",{class:"kv"});let items=null;
+  for(const l of rest){
+   if(l.startsWith("• ")){if(!items){items=h("ul",{class:"chk"});}items.append(h("li",{text:dash(l.slice(2))}));continue;}
+   const m=/^([^:]{2,60}):\s(.+)$/.exec(l);
+   if(m&&!warn){const dt=h("dt",{text:m[1]}),dd=h("dd");
+    if(m[1]==="Stato dichiarato")dd.append(h("span",{class:"badge b-stato",text:dash(m[2])}));else dd.textContent=dash(m[2]);
+    dl.append(dt,dd);}
+   else{if(dl.children.length){c.append(dl.cloneNode(true));dl.textContent="";}
+    c.append(h("p",{class:warn?"nota":"txt",text:dash(l)}));}
+  }
+  if(dl.children.length)c.append(dl);
+  if(items)c.append(items);
+ }
+ const n2=priorParsed().ok.length;
+ if(n2)box.append(h("div",{class:"chips"},h("span",{class:"chip",text:"Precedenti segnalazioni riferite: "+n2})));
+}
+const clean=s=>String(s??"").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[^\x09\x0A\x20-\x7E\xA0-\xFF€•]/g,"?");
+const {PDFDocument,StandardFonts,rgb}=PDFLib;
+const GH={text:rgb(.122,.137,.157),muted:rgb(.349,.388,.431),border:rgb(.816,.851,.878),bg:rgb(.965,.973,.980),link:rgb(.035,.412,.855)};
+class Writer{
+ constructor(doc,f,label){this.doc=doc;this.f=f;this.label=label;this.M=56;this.W=595.28;this.H=841.89;this.pages=[];this.newPage();}
+ get cw(){return this.W-2*this.M;}
+ newPage(){this.page=this.doc.addPage([this.W,this.H]);this.pages.push(this.page);this.y=this.H-this.M;}
+ need(h){if(this.y-h<this.M)this.newPage();}
+ wrap(text,size,font,max){const lines=[];
+  for(const para of clean(text).split("\n")){let line="";
+   for(const word of para.split(/\s+/)){let w=word;
+    while(font.widthOfTextAtSize(w,size)>max){let i=w.length;while(i>1&&font.widthOfTextAtSize(w.slice(0,i),size)>max)i--;if(line){lines.push(line);line="";}lines.push(w.slice(0,i));w=w.slice(i);}
+    const t=line?line+" "+w:w;if(font.widthOfTextAtSize(t,size)>max){lines.push(line);line=w;}else line=t;}
+   lines.push(line);}
+  return lines;}
+ line(y,x1,x2,color,th){this.page.drawLine({start:{x:x1,y},end:{x:x2,y},thickness:th||.75,color:color||GH.border});}
+ para(text,o={}){const{size=11,font=this.f.r,color=GH.text,gap=10,x=0}=o,l=size*1.5;
+  for(const ln of this.wrap(text,size,font,this.cw-x)){this.need(l);this.page.drawText(ln,{x:this.M+x,y:this.y-l/2-size*.3,size,font,color});this.y-=l;}this.y-=gap;}
+ head(t,size,rule){this.need(size*2.6);this.y-=size*.5;this.page.drawText(clean(t),{x:this.M,y:this.y-size,size,font:this.f.b,color:GH.text});this.y-=size*1.3;
+  if(rule){this.line(this.y-5,this.M,this.W-this.M);this.y-=14;}else this.y-=6;}
+ h1(t){this.head(t,25,true);} h2(t){this.head(t,18,true);} h3(t){this.head(t,14,false);}
+ quote(text,o={}){const size=o.size||11,l=size*1.5;
+  for(const ln of this.wrap(text,size,this.f.r,this.cw-16)){this.need(l);this.page.drawRectangle({x:this.M,y:this.y-l,width:3,height:l,color:GH.border});this.page.drawText(ln,{x:this.M+14,y:this.y-l/2-size*.3,size,font:this.f.r,color:GH.muted});this.y-=l;}this.y-=10;}
+ bullets(items,o={}){const size=o.size||11,l=size*1.5;
+  for(const it of items){const ls=this.wrap(it,size,this.f.r,this.cw-18);ls.forEach((ln,i)=>{this.need(l);
+   if(!i)this.page.drawCircle({x:this.M+6,y:this.y-l/2,size:1.8,color:GH.text});
+   this.page.drawText(ln,{x:this.M+18,y:this.y-l/2-size*.3,size,font:this.f.r,color:GH.text});this.y-=l;});this.y-=2;}this.y-=8;}
+ table(head,rows,wd){const size=9.5,pad=6,padY=4,sc=this.cw/wd.reduce((a,b)=>a+b,0),W=wd.map(x=>x*sc);
+  const cellLines=(c,i,hd)=>{const o=typeof c==="object"?c:{t:String(c)},font=hd||o.bold?this.f.b:this.f.r;
+   const a=this.wrap(o.t||"",size,font,W[i]-2*pad).map(t=>({t,font,size}));
+   if(o.sub)for(const t of this.wrap(o.sub,7.5,this.f.m,W[i]-2*pad))a.push({t,font:this.f.m,size:7.5,color:GH.muted});return a;};
+  const draw=(cells,hd,zebra)=>{const L=cells.map((c,i)=>cellLines(c,i,hd)),hgt=Math.max(...L.map(a=>a.reduce((s,x)=>s+x.size*1.4,0)))+2*padY;
+   if(this.y-hgt<this.M){this.newPage();if(!hd)draw(head,true,false);}
+   const top=this.y;let x=this.M;
+   cells.forEach((c,i)=>{this.page.drawRectangle({x,y:top-hgt,width:W[i],height:hgt,color:hd||zebra?GH.bg:undefined,borderColor:GH.border,borderWidth:.75});
+    let yy=top-padY;for(const ln of L[i]){const lh=ln.size*1.4;this.page.drawText(ln.t,{x:x+pad,y:yy-lh/2-ln.size*.3,size:ln.size,font:ln.font,color:ln.color||GH.text});yy-=lh;}x+=W[i];});
+   this.y=top-hgt;};
+  draw(head,true,false);rows.forEach((r,i)=>draw(r,false,i%2===1));this.y-=14;}
+ finish(){const n=this.pages.length;this.pages.forEach((pg,i)=>{pg.drawLine({start:{x:this.M,y:44},end:{x:this.W-this.M,y:44},thickness:.75,color:GH.border});
+  pg.drawText(clean(this.label),{x:this.M,y:30,size:8.5,font:this.f.r,color:GH.muted});
+  const t="Pagina "+(i+1)+" di "+n;pg.drawText(t,{x:this.W-this.M-this.f.r.widthOfTextAtSize(t,8.5),y:30,size:8.5,font:this.f.r,color:GH.muted});});}
+}
+async function newDoc(title,label){const doc=await PDFDocument.create();doc.setTitle(clean(title));doc.setProducer("Coesione locale");doc.setCreator("Coesione locale");
+ return{doc,w:new Writer(doc,{r:await doc.embedFont(StandardFonts.Helvetica),b:await doc.embedFont(StandardFonts.HelveticaBold),m:await doc.embedFont(StandardFonts.Courier)},label||title)};}
+function download(bytes,name){const a=h("a",{href:URL.createObjectURL(new Blob([bytes],{type:"application/pdf"})),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
+const today=()=>new Date().toLocaleDateString("it-IT");
+function needNumber(){if(!S.data.application_number)throw Error("Inserisci prima il numero della domanda (scheda «2. Eventi», evento «Domanda Decreto Coesione»).");}
+function chronology(){
+ const ev=[],und=[];
+ const add=(date,text,src)=>{(isoDate(date)?ev:und).push({date:isoDate(date)?date:"",raw:date||"",text,src});};
+ for(const e of S.events){const files=S.docs.filter(d=>d.ev===e.id).map(d=>d.name);add(e.date,evText(e),"evento"+(files.length?" - allegati: "+files.join(", "):""));}
+ ev.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0);
+ return{ev,und};
+}
+function chronologyLines(w){
+ const{ev,und}=chronology();
+ w.h2("Cronologia");
+ if(!ev.length&&!und.length){w.para("Nessun evento datato inserito.");return;}
+ const rows=[...ev.map(e=>[{t:show(e.date),bold:true},e.text,e.src]),...und.map(e=>[{t:e.raw&&e.raw!=="-"?e.raw:"Senza data",bold:true},e.text,e.src])];
+ w.table(["Data","Evento","Fonte"],rows,[68,270,145]);
+}
+async function makeDossier(){
+ needNumber();const{doc,w}=await newDoc("Fascicolo Coesione","Fascicolo Decreto Coesione, domanda "+S.data.application_number);
+ const d=S.data,st=d.status?core.fields.find(f=>f.k==="status").choices.find(c=>c[1]===d.status)?.[0]:"";
+ w.h1("Fascicolo Decreto Coesione");
+ w.quote("Generato il "+today()+" da dati inseriti dal titolare.");
+ w.h2("Riepilogo");
+ const kv=[["Domanda INPS n.",d.application_number],["Sede INPS",d.office],["Data della domanda",isoDate(d.application_date)?show(d.application_date):d.application_date],["Protocollo della domanda",d.application_protocol],["Stato dichiarato",st],["Problemi segnalati",S.issues.length?issueLabels().join("; "):""]].filter(r=>r[1]);
+ w.table(["Voce","Dettaglio"],kv.map(r=>[{t:r[0],bold:true},r[1]]),[150,333]);
+ chronologyLines(w);
+ w.h2("Sintesi dei fatti");
+ for(const p of (S.facts||"-").split(/\n\s*\n/))w.para(p.trim());
+ w.h2("Documenti allegati ("+S.docs.length+")");
+ if(!S.docs.length)w.para("Nessuna copia allegata.");
+ else w.table(["N.","Tipo","File e impronta SHA-256","Protocollo"],S.docs.map((a,i)=>[String(i+1),C.documentLabel(a.kind),{t:a.name,sub:a.hash},a.protocol||""]),[26,120,250,87]);
+ w.finish();
+ for(const a of S.docs){
+  if(a.type==="application/pdf"){const src=await PDFDocument.load(a.bytes);for(const p of await doc.copyPages(src,src.getPageIndices()))doc.addPage(p);}
+  else{const img=a.type==="image/png"?await doc.embedPng(a.bytes):await doc.embedJpg(a.bytes);const s=Math.min(555/img.width,802/img.height,1);
+   doc.addPage([595.28,841.89]).drawImage(img,{x:20,y:841.89-20-img.height*s,width:img.width*s,height:img.height*s});}
+ }
+ return doc.save();
+}
+function templateVars(extra){
+ const d=S.data,v={numero:d.application_number,sede:d.office,data_domanda:show(d.application_date),protocollo_domanda:d.application_protocol,
+  data_rigetto:show(d.rejection_date),protocollo_rigetto:d.rejection_protocol,motivo:d.reason&&d.reason!=="da verificare"?d.reason:"",
+  data_riesame:show(d.review_date),protocollo_riesame:d.review_protocol,data_autotutela:show(d.autotutela_date),protocollo_autotutela:d.autotutela_protocol,
+  data_accesso:show(d.access_date),protocollo_accesso:d.access_protocol,naspi:d.naspi_request==="si"?"si":"",naspi_data:show(d.naspi_date),naspi_protocollo:d.naspi_protocol,
+  dis_da:show(d.unemployment_from),dis_a:d.unemployment_to&&d.unemployment_to!=="in corso"?show(d.unemployment_to):"",avvio:show(d.business_start),ultima_risposta:d.latest_reply,
+  nome:M.nome,cognome:M.cognome,email:M.email,telefono:M.telefono,indirizzo:M.indirizzo,oggi:today(),problemi:issueLabels().join("; ")};
+ for(const[k,x]of Object.entries(extra||{}))v[k]=x;
+ const lista=tipi=>[...S.events].filter(e=>tipi.includes(e.type)).sort((a,b)=>(isoDate(a.date)?a.date:"9")<(isoDate(b.date)?b.date:"9")?-1:1).map(e=>"- "+(isoDate(e.date)?show(e.date):(e.date||"senza data"))+": "+evText(e)).join("\n");
+ v.cronologia=lista(["naspi","cpi","avvio","domanda","accoglimento","rigetto","notifica","riesame","rigetto_riesame","pec","risposta"]);
+ v.comunicazioni=lista(["domanda","riesame","rigetto_riesame","pec","risposta"]);
+ v.precedenti=[v.protocollo_riesame&&"riesame, protocollo "+v.protocollo_riesame,v.protocollo_accesso&&"accesso agli atti, protocollo "+v.protocollo_accesso,v.protocollo_autotutela&&"autotutela, protocollo "+v.protocollo_autotutela].filter(Boolean).join("; ");
+ for(const k of Object.keys(v))if(v[k]===undefined||v[k]===null)v[k]="";
+ return v;
+}
+function renderTemplate(tpl,v){
+ const re=/\{\{\s*(#se|#non|\/se|\/non)?\s*([A-Za-z0-9_]*)\s*\}\}/g,root={kids:[]},stack=[root];let last=0,m;
+ const text=t=>{if(t)stack[stack.length-1].kids.push(t);};
+ while((m=re.exec(tpl))){text(tpl.slice(last,m.index));last=re.lastIndex;
+  const op=m[1],k=m[2];
+  if(op==="#se"||op==="#non"){const n={op,k,kids:[]};stack[stack.length-1].kids.push(n);stack.push(n);}
+  else if(op==="/se"||op==="/non"){if(stack.length>1)stack.pop();}
+  else stack[stack.length-1].kids.push({val:k});}
+ text(tpl.slice(last));
+ const has=k=>String(v[k]??"").trim()!=="";
+ const out=n=>typeof n==="string"?n:n.val!==undefined?String(v[n.val]??""):n.op==="#se"?(has(n.k)?n.kids.map(out).join(""):""):n.op==="#non"?(has(n.k)?"":n.kids.map(out).join("")):n.kids.map(out).join("");
+ return root.kids.map(out).join("").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim()+"\n";
+}
+function letterText(def){
+ const tpl=MOD.txt[def.file];if(tpl===undefined)throw Error("Modello «"+def.file+"» non caricato.");
+ const extra={};for(const c of def.campi||[])extra[c.k]=(LF[def.id+"."+c.k]??c.predefinito??"").toString().trim();
+ return renderTemplate(tpl,templateVars(extra));
+}
+function writeMarkdown(w,text){
+ for(const block of text.split(/\n\s*\n/)){
+  const ls=block.split("\n").filter(l=>l.trim());if(!ls.length)continue;
+  if(/^# /.test(ls[0])){w.h1(ls[0].slice(2));ls.shift();}
+  if(ls.length&&/^## /.test(ls[0])){w.h2(ls[0].slice(3));ls.shift();}
+  if(!ls.length)continue;
+  if(ls.every(l=>/^> /.test(l))){w.quote(ls.map(l=>l.slice(2)).join(" "));continue;}
+  if(ls.every(l=>/^- /.test(l))){w.bullets(ls.map(l=>l.slice(2)));continue;}
+  ls.forEach((l,i)=>w.para(l,{gap:i===ls.length-1?10:0}));
+ }
+}
+async function makeLetter(def){needNumber();const{doc,w}=await newDoc(def.titolo,def.titolo+", domanda "+S.data.application_number);
+ writeMarkdown(w,letterText(def));w.finish();return doc.save();}
+let toastT;function say(t,err){const m=$("#toast");m.textContent=t;m.className="on"+(err?" err":"");clearTimeout(toastT);toastT=setTimeout(()=>{m.className="";},err?9000:3500);}
+async function run(fn){try{say("Genero...");await fn();say("Fatto: file generato (controlla i download del browser).");}catch(e){console.error(e);say("Errore: "+(e.message||e),true);if(/numero della domanda/.test(e.message))openTab("doc");}}
+$("#facts").addEventListener("input",e=>{const old=S.facts;S.facts=e.target.value;S.factsEdited=true;if(typeof onFactsChanged==="function")onFactsChanged(old);});
+$("#regen").addEventListener("click",()=>{const old=S.facts;S.factsEdited=false;S.facts=draftFacts();$("#facts").value=S.facts;if(typeof onFactsChanged==="function")onFactsChanged(old);});
+$("#mk_dossier").addEventListener("click",()=>run(async()=>download(await makeDossier(),"fascicolo.pdf")));
+$("#save").addEventListener("click",()=>{
+ const out={app:"coesione-locale",version:2,saved_at:new Date().toISOString(),anagrafica:Object.fromEntries(ANAG.map(k=>[k,M[k]])),events:S.events,nextId:S.nextId,statusOverride:S.statusOverride,issues:S.issues,facts:S.facts,factsEdited:S.factsEdited,
+  documents:S.docs.map(({bytes,...rest})=>rest)};
+ const a=h("a",{href:URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})),download:"fascicolo-coesione.json"});
+ document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
+});
+$("#load").addEventListener("change",async e=>{
+ const err=$("#load_err");err.textContent="";
+ try{const j=JSON.parse(await e.target.files[0].text());if(j.app!=="coesione-locale"||!Array.isArray(j.events))throw Error("File non riconosciuto (serve un file salvato da questa versione).");
+  const events=[];let maxId=0;
+  for(const x of j.events){if(!x||typeof x!=="object"||!EVT[x.type])continue;
+   const ev={id:Number.isInteger(x.id)&&x.id>0?x.id:++maxId,type:x.type};maxId=Math.max(maxId,ev.id);
+   for(const[k,v]of Object.entries(x))if(!["id","type"].includes(k)&&typeof v==="string")ev[k]=v.replace(/\u0000/g,"").slice(0,2000);
+   events.push(ev);}
+  if(j.anagrafica&&typeof j.anagrafica==="object"){for(const k of ANAG)if(typeof j.anagrafica[k]==="string")M[k]=j.anagrafica[k].replace(/\u0000/g,"").slice(0,500);renderPersonali();}
+  S.events=events;S.nextId=maxId+1;S.statusOverride=j.statusOverride==="accolta"?"accolta":"";S.docs=[];
+  setIssues(Array.isArray(j.issues)?j.issues.filter(x=>typeof x==="string"):[]);
+  S.facts=String(j.facts||"");S.factsEdited=!!j.factsEdited;
+  onEvents(true);
+  say("Fascicolo caricato: "+S.events.length+" eventi. I documenti non sono inclusi: ricaricali negli eventi.");err.style.color="";err.textContent="Dati caricati. I documenti non sono inclusi: ricaricali negli eventi della scheda «2. Eventi»"+(j.documents?.length?` (erano ${j.documents.length}).`:".");
+ }catch(x){err.style.color="#b00";err.textContent="Errore: "+x.message;say("Errore nel caricamento: "+x.message,true);}
+});
+$("#top_load").addEventListener("click",()=>$("#load").click());
+$("#top_save").addEventListener("click",()=>$("#save").click());
+$("#reset").addEventListener("click",()=>{if(confirm("Cancellare tutti i dati da questa pagina?")){location.reload();}});
+deriveData();openTab("dati");
+</script>
+<script src="src/modelli.bundle.js"></script>
+<script src="src/moduli.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+ "name": "coesione-webapp",
+ "private": true,
+ "description": "Fascicolo e moduli Decreto Coesione (webapp statica)",
+ "scripts": {
+  "build:modelli": "node tools/build-modelli.mjs"
+ }
+}
