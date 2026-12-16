@@ -2,7 +2,7 @@
 
 # Fascicolo e moduli per il Decreto Coesione
 
-🙏 Un grazie a Iac per il bot Telegram su cui si basa questo lavoro: la logica, le procedure e i testi vengono da lì.
+🙏 Un grazie a Iacopo Uccelli per il bot Telegram su cui si basa questo lavoro: la logica, le procedure e i testi vengono da lì.
 
 > Ho trasformato il bot in una webapp statica che funziona tutta nel browser. Riusa la logica del bot, ma non usa Supabase né altri server: i dati non vengono inviati e non restano salvati da nessuna parte, a meno di scaricarli in un file.
 
@@ -80,5 +80,5 @@ Tutte incluse nella cartella `src/`: l'app non scarica nulla da internet.
 | --- | --- | --- | --- |
 | [pdf-lib](https://pdf-lib.js.org/) | 1.17.1 | Creare e unire i PDF | MIT |
 | [JSZip](https://stuk.github.io/jszip/) | 3.10.1 | Leggere e compilare i `.docx` | MIT o GPLv3 |
-| Logica del bot di Iac | | Procedure, prove e testi (`src/logic.js`) | |
+| Logica del bot di Iacopo Uccelli | | Procedure, prove e testi (`src/logic.js`) | |
 | [Node.js](https://nodejs.org/) | | Solo per `tools/build-modelli.mjs`, nessun pacchetto npm | |
