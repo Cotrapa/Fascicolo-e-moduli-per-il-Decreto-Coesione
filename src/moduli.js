@@ -7,6 +7,7 @@ const M={
  p_prev:"",p_prev_data:"",p_prev_esito:"",p_prev_docs:"",p_docs:"",
  c_paese:"Italia",c_auth:"",c_auth_nome:"",c_err:[],c_err_altro:"",c_norma:"",c_leggi:"",c_proc:"",c_fondi:"Sì: Programma Nazionale «Giovani, donne e lavoro» 2021-2027 (FSE+).",c_altre:"",c_prove:"",c_div:"",c_data:"",c_desc:"",c_descEdited:false,
 };
+const DEFAULT_MODULI=structuredClone(M);
 const ANAG=["nome","cognome","cittadinanza","telefono","email","email2","indirizzo","lingua","org","alt","corrisp"];
 const AUTH=["Amministrazione centrale","Amministrazione regionale o locale","Ispettorato","Amministrazione pubblica indipendente","Tribunale di primo grado","Corte d'appello","Organo giurisdizionale di ultimo grado","Altro"];
 const ERRS=[["Non hanno recepito una direttiva","Non hanno recepito una direttiva dell'UE in modo completo o corretto nel diritto nazionale."],["Hanno sistematicamente applicato","Hanno sistematicamente applicato il diritto dell'UE in modo erroneo in un determinato settore."],["Hanno applicato il diritto dell'UE in modo erroneo in una particolare","Hanno applicato il diritto dell'UE in modo erroneo in una particolare situazione."],["Non hanno predisposto un mezzo","Non hanno predisposto un mezzo di ricorso per far valere i diritti sanciti dall'UE."],["Hanno adottato norme nazionali","Hanno adottato norme nazionali che impediscono agli organi giurisdizionali nazionali di applicare i principi fondamentali sanciti dal diritto dell'UE."],["Altro (specificare)","Altro (specificare)"]];
@@ -114,26 +115,38 @@ async function buildCommissione(){
  return {blob:await saveDocx(f),over:desc.length>5000};
 }
 function missingCommissione(){
- const m=[];if(!M.nome)m.push("nome");if(!M.cognome)m.push("cognome");if(!M.email)m.push("e-mail");if(!M.corrisp)m.push("1.8 corrispondenza");
- if(!M.c_paese)m.push("2.1 paese");if(!M.c_auth)m.push("2.2 autorità");if(!M.c_desc)m.push("3.2 descrizione");if(!M.c_data)m.push("data");return m;
+ const m=[];if(!M.nome)m.push("nome");if(!M.cognome)m.push("cognome");if(!M.email&&!M.indirizzo)m.push("e-mail o indirizzo postale");if(!M.corrisp)m.push("corrispondenza");
+ if(!M.c_paese)m.push("paese");if(!M.c_auth||M.c_auth==="Altro"&&!M.c_auth_nome)m.push("autorità");
+ if(!M.c_err.length)m.push("condotta contestata");if(!M.c_desc)m.push("descrizione");if(!M.c_norma)m.push("norma UE da verificare");
+ if(!M.c_div)m.push("scelta sulla comunicazione dei dati");if(!M.c_data)m.push("data");return m;
+}
+function missingPunto(){
+ const m=[];if(!M.nome||!M.cognome)m.push("nome e cognome");if(!M.email&&!M.telefono)m.push("recapito");
+ if(!M.p_atto)m.push("atto contestato");if(!M.p_oggetto)m.push("fatti e oggetto del reclamo");
+ if(!(M.p_carta==="si"&&M.p_carta_art||M.p_conv==="si"&&M.p_conv_art))m.push("diritto specifico e nesso con l’atto da verificare");
+ return m;
 }
 const LIVE={punto:null,comm:null,timer:0,seq:0};
 function refreshModuli(){
+ const n=++LIVE.seq;
+ for(const id of ["dl_punto","dl_comm"]){
+  const link=document.getElementById(id);
+  if(link){link.removeAttribute("href");link.classList.add("off");}
+ }
  clearTimeout(LIVE.timer);LIVE.timer=setTimeout(async()=>{
-  const n=++LIVE.seq;
   try{
    if(!MOD.man||!genDocs().some(d=>d.compilatore==="punto")||!genDocs().some(d=>d.compilatore==="commissione"))return;
    const[p,c]=await Promise.all([buildPunto(),buildCommissione()]);
    if(n!==LIVE.seq)return;
    for(const[k,r,id]of [["punto",p,"dl_punto"],["comm",c,"dl_comm"]]){
     if(LIVE[k])URL.revokeObjectURL(LIVE[k]);LIVE[k]=URL.createObjectURL(r.blob);
-    const a=document.getElementById(id);if(a){a.href=LIVE[k];a.classList.remove("off");}}
-   const miss=selComp()==="commissione"?missingCommissione():[],st=document.getElementById("live_stato");
-   if(st){const parts=["Moduli aggiornati con i dati inseriti."];
-    if(!S.data.application_number)parts.push("Manca il numero della domanda INPS (scheda 1).");
-    if(miss.length)parts.push("Commissione: campi obbligatori ancora vuoti: "+miss.join(", ")+".");
-    if(selComp()==="commissione"&&c.over)parts.push("La descrizione supera 5000 caratteri: nel modulo viene troncata.");
-    st.textContent=parts.join(" ");st.className="note"+(miss.length||c.over?"":" ok");}
+    const a=document.getElementById(id);if(a){if(k==="comm"&&r.over){a.removeAttribute("href");a.classList.add("off");}else{a.href=LIVE[k];a.classList.remove("off");}}}
+   const commissione=selComp()==="commissione",miss=commissione?missingCommissione():missingPunto(),st=document.getElementById("live_stato");
+   if(st){const parts=["Bozza aggiornata con i dati inseriti."];
+    if(!S.data.application_number)parts.push("Manca il numero della domanda INPS.");
+    if(miss.length)parts.push("Prima di usare il modulo completa o verifica: "+miss.join(", ")+".");
+    if(commissione&&c.over)parts.push("Riduci la descrizione a 5000 caratteri per scaricare il file.");
+    st.textContent=parts.join(" ");st.className="note"+(miss.length||commissione&&c.over?"":" ok");}
   }catch(e){console.error(e);const st=document.getElementById("live_stato");if(st){st.textContent="Errore nella compilazione: "+(e.message||e);st.className="note";}}
  },250);
 }
@@ -151,6 +164,22 @@ function mInput(key,label,{area=false,hint="",type="text",options=null,cb=null}=
 const YN=[["","— non indicato —"],["si","Sì"],["no","No"]];
 const MOD={man:null,txt:{},bin:{},err:"",origine:""};
 const LF={};
+function saveCampiModuli(){
+ return {moduli:Object.fromEntries(Object.entries(M).filter(([key])=>!ANAG.includes(key))),lettere:{...LF}};
+}
+function restoreCampiModuli(snapshot){
+ const moduli=snapshot?.moduli;
+ for(const [key,fallback] of Object.entries(DEFAULT_MODULI)){
+  if(ANAG.includes(key))continue;
+  const saved=moduli?.[key];
+  M[key]=Array.isArray(fallback)?(Array.isArray(saved)?saved.filter(item=>ERRS.some(([,label])=>item===label)).slice(0,2):[]):
+   typeof fallback==="boolean"?(saved===true):typeof saved==="string"?saved.slice(0,12000):fallback;
+ }
+ for(const key of Object.keys(LF))delete LF[key];
+ for(const [key,value] of Object.entries(snapshot?.lettere||{})){
+  if(/^[A-Za-z0-9_-]{1,40}\.[A-Za-z0-9_]{1,40}$/.test(key)&&typeof value==="string")LF[key]=value.slice(0,4000);
+ }
+}
 const TIPI=["docx","lettera","guida","fascicolo"],COMPILATORI=["punto","commissione"];
 const okName=n=>typeof n==="string"&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/.test(n);
 function checkManifest(j){
@@ -287,7 +316,7 @@ function renderModuli(){
  box.append(ce);
  }
  if(DEF.tipo==="guida"){
- box.append(h("div",{class:"card"},h("b",{text:"Petizione al Parlamento europeo"}),h("div",{class:"hint",text:"Si presenta solo online, con un account sul portale delle petizioni: non esiste un modulo da compilare. Per il testo da incollare usa la sintesi dei fatti qui sotto e il riepilogo della scheda «3. Riepilogo»."}),
+ box.append(h("div",{class:"card"},h("b",{text:"Petizione al Parlamento europeo"}),h("div",{class:"hint",text:"Puoi presentarla sul portale PETI o per posta. Usa la sintesi dei fatti e il riepilogo come base della bozza. Verifica gli elementi richiesti per la presentazione nelle istruzioni del Parlamento."}),
   h("a",{href:"https://www.europarl.europa.eu/petitions/it/faq/det?sectionor=1",target:"_blank",rel:"noopener noreferrer",text:"Come si presenta una petizione ↗"})));
  }
  count();refreshModuli();
@@ -309,7 +338,19 @@ renderPersonali();
 function renderLettera(def,box){
  box.append(h("div",{class:"card"},h("b",{text:def.titolo}),h("div",{class:"hint",text:"Il testo viene dal modello «"+def.file+"» e si compila con i dati inseriti negli eventi e nell'anagrafica."})));
  const prev=h("div",{class:"prev",id:"let_prev"}),err=h("div",{class:"err",id:"let_err"});
- const upd=()=>{try{prev.textContent=letterText(def);err.textContent=S.data.application_number?"":"Manca il numero della domanda: inseriscilo nell'evento «Domanda Decreto Coesione».";}catch(e){prev.textContent="";err.textContent=e.message;}};
+ const info=h("p",{class:"note",role:"status"});
+ const upd=()=>{try{
+  prev.textContent=letterText(def);
+  err.textContent=S.data.application_number?"":"Manca il numero della domanda.";
+  const checks=[];
+  if(!M.nome||!M.cognome)checks.push("nome e cognome");
+  if(!M.email&&!M.telefono&&!M.indirizzo)checks.push("recapito");
+  if(!LF[def.id+".ente"])checks.push("destinatario");
+  if(/riesame|autotutela/.test(def.id)&&!isoDate(S.data.rejection_date))checks.push("data di comunicazione del rigetto");
+  if(def.id==="inps-potere-sostitutivo"&&!LF[def.id+".motivo_istanza"])checks.push("termine del procedimento e motivo");
+  if(def.id==="inps-sollecito"&&!LF[def.id+".rif_precedente"]&&!S.data.review_protocol&&!S.data.autotutela_protocol)checks.push("comunicazione da sollecitare");
+  info.textContent="Bozza. Verifica date, termini, recapiti e allegati prima dell’uso."+(checks.length?" Da completare o verificare: "+checks.join(", ")+".":"");
+ }catch(e){prev.textContent="";err.textContent=e.message;}};
  if(def.campi.length){const f=h("div",{class:"card"});f.append(h("div",{class:"sec-title",text:"Campi extra"}));
   for(const c of def.campi){const id="lf_"+def.id+"_"+c.k,key=def.id+"."+c.k;
    const w=h("div");w.append(h("label",{for:id,text:c.label+" "},c.hint?h("span",{class:"hint",text:c.hint}):""));
@@ -317,7 +358,7 @@ function renderLettera(def,box){
    if(c.tipo==="testo")el.style.minHeight="80px";if(c.tipo==="numero"){el.min="1";el.max="365";}
    el.value=LF[key]??c.predefinito??"";el.addEventListener("input",()=>{LF[key]=el.value;upd();});w.append(el);f.append(w);}
   box.append(f);}
- box.append(h("div",{class:"card"},h("div",{class:"sec-title",text:"Anteprima"}),prev,err,
+ box.append(h("div",{class:"card"},h("div",{class:"sec-title",text:"Anteprima"}),info,prev,err,
   h("button",{type:"button",text:"Scarica PDF",on:{click:()=>run(async()=>download(await makeLetter(def),def.scarica))}})));
  upd();
 }

@@ -3,120 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src blob: data:; worker-src 'self'; connect-src 'self' blob:; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Coesione · Fascicolo e moduli (locale)</title>
-<style>
- 
- :root{--paper:#f1efe4;--sheet:#fff;--band:#fbf9ef;--ink:#1a1a1a;--mute:#5c5a50;--blue:#2340d4;--yellow:#ffe14d;--line:2px solid var(--ink);--faint:#d8d4c2;
-  --blu:var(--blue);--blu-s:#1a2fa3;--testo:var(--ink);--grigio:var(--mute);--bordo:var(--faint);--sfondo:var(--band);--ok:#1b7a3d;--warn:#a66300;--err:#c0262d;
-  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;--mono:"Courier Prime","Courier New",monospace;
-  font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6}
- *{box-sizing:border-box}
- body{margin:0;padding:16px}
- .page{width:100%;max-width:980px;margin:0 auto;background:var(--sheet);border:var(--line)}
- .mono,.hint-m,#mod_bar .hint{font-family:var(--mono)}
- .mono{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
- .hl{background:var(--yellow);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
- header.top{display:grid;grid-template-columns:1.6fr 1fr;border-bottom:var(--line)}
- header.top .hmain{padding:30px 32px 28px;border-right:var(--line)}
- header.top h1{font-weight:900;font-size:clamp(34px,6vw,60px);line-height:1;letter-spacing:-.03em;margin:12px 0 14px}
- header.top .s{max-width:46ch;color:var(--mute);font-size:1rem}
- header.top .hside{display:grid;place-items:center;padding:20px;background:repeating-linear-gradient(135deg,#fff 0 10px,#f4f2e8 10px 11px)}
- .stamp{width:min(100%,240px);height:auto;transform:rotate(-4deg)}
- main{padding:0 32px 36px}
- h1,h2{color:var(--ink);font-weight:900;line-height:1.15;letter-spacing:-.01em}
- h2{font-size:1.55rem;margin:1.7rem 0 .5rem}
- label{display:block;margin:18px 0 4px;font-weight:800;font-size:.88rem;color:var(--ink)}
- input,select,textarea{width:100%;padding:9px 10px;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:var(--line);border-radius:0}
- textarea{min-height:110px}
- input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
- input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);vertical-align:middle}
- input[type=file]{border:0;padding:6px 0;background:transparent;font-size:.9rem}
- input[type=file]::file-selector-button{margin:0 12px 0 0;padding:8px 16px;font:inherit;font-weight:800;font-size:.9rem;border:var(--line);border-radius:0;background:#fff;color:var(--ink);cursor:pointer}
- input[type=file]::file-selector-button:hover{background:var(--yellow)}
- .note{background:var(--band);border:var(--line);border-left:8px solid var(--warn);padding:12px 16px;font-size:.92rem;margin:14px 0}
- .note.ok{border-left-color:var(--ok)}
- button{padding:11px 22px;margin:8px 8px 0 0;font:inherit;font-size:.95rem;font-weight:800;border:var(--line);background:var(--ink);color:#fff;cursor:pointer;border-radius:0}
- button:hover{background:var(--blue);border-color:var(--blue)}
- button.sec{background:#fff;color:var(--ink)} button.sec:hover{background:var(--yellow);border-color:var(--ink);color:var(--ink)}
- button.sm{padding:3px 12px;font-size:.8rem}
- a.btn{display:inline-block;padding:11px 22px;margin:8px 8px 0 0;font-weight:800;font-size:.95rem;border:var(--line);background:var(--ink);color:#fff;text-decoration:none}
- a.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
- a.btn.off{opacity:.4;pointer-events:none}
- dialog{border:var(--line);border-radius:0;padding:22px 26px;width:min(520px,92vw);box-shadow:8px 8px 0 var(--ink)} dialog::backdrop{background:rgba(26,26,26,.55)}
- .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:16px 0 0} .toolbar button{margin:0}
- nav#tabs{display:flex;flex-wrap:wrap;background:var(--band);border-bottom:var(--line)}
- nav#tabs button{margin:0;border:0;border-right:var(--line);background:transparent;color:var(--ink);padding:12px 20px;font-size:.95rem}
- nav#tabs button:hover{background:var(--yellow);color:var(--ink)}
- nav#tabs button.on{background:var(--yellow);color:var(--ink)}
- .addrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} .addrow button{margin:0}
- .filerow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0} .filerow select{width:auto;max-width:100%}
- .cr{padding:6px 0;border-bottom:1px solid var(--faint);font-size:.93rem} .cr b{color:var(--blue);font-family:var(--mono)}
- .gengrp{margin:26px 0 4px;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
- .gen{display:block;width:100%;text-align:left;margin:8px 0 0;padding:12px 16px;background:#fff;color:var(--ink);border:var(--line);border-left:10px solid var(--ink)}
- .gen:hover{background:var(--band);border-color:var(--ink);border-left-color:var(--blue);color:var(--ink)}
- .gen.on{border-left-color:var(--blue);background:var(--yellow);border-color:var(--ink)}
- .gen small{display:block;font-weight:400;color:var(--mute)} .gen.on small{color:var(--ink)}
- .gendet{border:var(--line);border-top:0;border-left:10px solid var(--blue);padding:6px 18px 18px;background:#fff} .gendet h2{margin-top:18px}
- .prev{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--band);border:var(--line);padding:16px 18px;font-family:var(--mono);font-size:.88rem;line-height:1.6;margin:8px 0 12px}
- #mod_bar{margin:10px 0 14px}#mod_bar .note{margin-bottom:8px}
- .hint{font-weight:400;color:var(--mute);font-size:.86rem}
- .err{color:var(--err);font-size:.86rem;margin-top:4px;font-weight:700}
- pre{white-space:pre-wrap;word-wrap:break-word;background:var(--band);border:var(--line);padding:14px 16px;font-family:var(--mono);font-size:.9rem}
- .card{background:#fff;border:var(--line);padding:14px 18px;margin:16px 0}
- .card h2{margin-top:.2rem}
- .card.ev{background:#dcd7bd;border-left:10px solid var(--ink);padding:16px 20px 18px}
- .evtoggle{background:none;border:0;padding:4px 0;margin:0;color:inherit;font:inherit;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0}
- .evtoggle:hover{background:none;border:0}
- .evtoggle:hover .evname{text-decoration:underline}
- .evtoggle .arrow{color:var(--ink);font-size:1.1rem;width:1em}
- .evbody{margin-top:10px}
- .evbody[hidden]{display:none}
- .card.ev .evname{color:var(--blue);font-size:1.08rem}
- .card.ev label{color:var(--ink)}
- .card.ev .hint{color:#3f3d33}
- .card.ev input:not([type=file]),.card.ev select,.card.ev textarea{background:#fff}
- .card.ev button.sec{background:#fff}
- .card.ev .filerow,.card.ev .cr{border-color:#a9a58c}
- .sec-title{margin:28px 0 4px;font-family:var(--mono);font-weight:700;font-size:.85rem;letter-spacing:.08em;color:var(--ink);border-bottom:var(--line);padding-bottom:6px;text-transform:uppercase}
- .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
- section{display:none} section.on{display:block}
- a{color:var(--blue)} a:hover{background:var(--yellow);color:var(--ink)}
- code{background:var(--band);border:1px solid var(--faint);padding:1px 5px;font-family:var(--mono);font-size:.85em}
- #summary .rs{background:#fff;border:var(--line);border-top:8px solid var(--blue);padding:16px 22px 14px;margin:18px 0}
- #summary .rs-warn{border-top-color:var(--yellow);background:#fffbe0}
- #summary .rs h3{margin:0 0 10px;font-size:1.2rem;font-weight:900;color:var(--ink)}
- #summary .rs h4{margin:18px 0 6px;font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
- #summary dl.kv{display:grid;grid-template-columns:260px 1fr;gap:0 20px;margin:0}
- #summary dl.kv dt{color:var(--mute);font-size:.88rem;padding:7px 0;border-bottom:1px solid var(--faint)}
- #summary dl.kv dd{margin:0;padding:7px 0;border-bottom:1px solid var(--faint);overflow-wrap:anywhere}
- #summary dl.kv dt:nth-last-child(2),#summary dl.kv dd:last-child{border-bottom:0}
- #summary ul.chk{list-style:none;margin:8px 0 0;padding:0}
- #summary ul.chk li{position:relative;padding:6px 0 6px 28px}
- #summary ul.chk li:before{content:"";position:absolute;left:4px;top:11px;width:11px;height:11px;border:2px solid var(--ink);background:var(--yellow)}
- #summary p.nota{margin:0 0 8px} #summary p.txt{margin:6px 0}
- #summary .prow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--faint)}
- #summary .prow:last-child{border-bottom:0}
- .badge{display:inline-block;white-space:nowrap;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border:2px solid var(--ink)}
- .b-warn{background:var(--yellow);color:var(--ink)}.b-mute{background:#fff;color:var(--mute);border-color:var(--faint)}.b-ok{background:#d6f0dc;color:#0b5a2d}.b-stato{background:var(--blue);border-color:var(--blue);color:#fff;font-size:.8rem;padding:3px 12px}
- .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
- .chip{background:var(--band);border:var(--line);padding:4px 12px;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
- @media(max-width:560px){#summary dl.kv{grid-template-columns:1fr}#summary dl.kv dt{border:0;padding-bottom:0}}
- @media(max-width:760px){main{padding:0 18px 28px}header.top{grid-template-columns:1fr}header.top .hmain{padding:22px 18px;border-right:0;border-bottom:var(--line)}header.top .hside{padding:14px}.stamp{width:150px}nav#tabs button{border-bottom:var(--line)}}
- #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:92%;padding:12px 20px;border:var(--line);background:var(--yellow);color:var(--ink);font-weight:800;font-size:.95rem;display:none;z-index:9;box-shadow:5px 5px 0 var(--ink)}
- #toast.err{background:var(--err);color:#fff} #toast.on{display:block}
- footer{padding:14px 32px;border-top:var(--line);background:var(--band);color:var(--mute);font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
-</style>
+<title>Fascicolo Coesione</title>
+<link rel="stylesheet" href="src/interfaccia.css">
 </head>
 <body>
 <div class="page">
-<header class="top"><div class="hmain"><span class="mono">Decreto Coesione · strumento locale</span><h1>Fascicolo e <span class="hl">moduli.</span></h1><div class="s">Ordina la tua pratica e compila i moduli ufficiali. Tutto resta nel tuo browser.</div></div><div class="hside" aria-hidden="true"><svg class="stamp" viewBox="0 0 300 300" role="img" aria-label="Co.Tra.Pa. Comitato civico nazionale, difesa e trasparenza"><defs><path id="arcTop" d="M 38,150 A 112,112 0 0 1 262,150"/><path id="arcBot" d="M 28,150 A 122,122 0 0 0 272,150"/></defs><g fill="none" stroke="#2340d4"><circle cx="150" cy="150" r="140" stroke-width="4"/><circle cx="150" cy="150" r="96" stroke-width="1.5"/></g><g font-family="Courier Prime, Courier New, monospace" font-size="13" font-weight="700" fill="#2340d4" letter-spacing="1.6"><text><textPath href="#arcTop" startOffset="50%" text-anchor="middle">COMITATO CIVICO NAZIONALE</textPath></text><text><textPath href="#arcBot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">DIFESA E TRASPARENZA</textPath></text></g><g transform="rotate(-4 150 150)"><rect x="82" y="128" width="136" height="44" fill="#fff" stroke="#2340d4" stroke-width="2.5"/><text x="150" y="157" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="22" fill="#2340d4" letter-spacing="1">CO·TRA·PA</text></g></svg></div></header>
-<nav id="tabs"></nav>
+<header class="top"><div class="hmain"><span class="mono">Decreto Coesione · strumento locale</span><h1>Fascicolo e <span class="hl">moduli.</span></h1><div class="s">Metti in ordine i documenti della tua domanda.</div></div><div class="hside" aria-hidden="true"><svg class="stamp" viewBox="0 0 300 300" role="img" aria-label="Co.Tra.Pa. Comitato civico nazionale, difesa e trasparenza"><defs><path id="arcTop" d="M 38,150 A 112,112 0 0 1 262,150"/><path id="arcBot" d="M 28,150 A 122,122 0 0 0 272,150"/></defs><g fill="none" stroke="#2340d4"><circle cx="150" cy="150" r="140" stroke-width="4"/><circle cx="150" cy="150" r="96" stroke-width="1.5"/></g><g font-family="Courier Prime, Courier New, monospace" font-size="13" font-weight="700" fill="#2340d4" letter-spacing="1.6"><text><textPath href="#arcTop" startOffset="50%" text-anchor="middle">COMITATO CIVICO NAZIONALE</textPath></text><text><textPath href="#arcBot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">DIFESA E TRASPARENZA</textPath></text></g><g transform="rotate(-4 150 150)"><rect x="82" y="128" width="136" height="44" fill="#fff" stroke="#2340d4" stroke-width="2.5"/><text x="150" y="157" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="22" fill="#2340d4" letter-spacing="1">CO·TRA·PA</text></g></svg></div></header>
+<div class="navigation">
+ <nav id="tabs" class="flow-nav" aria-label="Percorso del fascicolo"></nav>
+ <div class="top-actions">
+  <button type="button" class="quiet" id="top_load">Apri un salvataggio</button>
+  <details class="tools" id="tools"><summary>Strumenti</summary><div id="tools-panel" class="tools-panel"></div></details>
+ </div>
+</div>
 <main>
-
-<div class="toolbar"><button type="button" id="top_load">Carica fascicolo salvato</button><button type="button" class="sec" id="top_save">Salva su file</button></div>
 <div id="toast" role="status"></div>
+
+<section id="t-importa" class="upload-workspace">
+ <div class="page-intro">
+  <h2>Carica i documenti</h2>
+  <p>Aggiungi tutti i file che hai già. Restano sul tuo dispositivo.</p>
+ </div>
+ <div id="import-drop" class="drop">
+  <div>
+   <p>Trascina qui PEC, provvedimenti e altri file della domanda.</p>
+   <button type="button" class="action" id="choose-files">Scegli i file</button>
+   <input type="file" id="import-files" aria-label="File della pratica" multiple hidden>
+   <p class="hint">PDF, scansioni, PEC, Word e ZIP. Fino a 100 file per volta.</p>
+  </div>
+ </div>
+ <p id="import-status" class="import-progress" role="status"></p>
+ <div id="import-queue"></div>
+ <div id="import-review"></div>
+ <div id="import-summary"></div>
+ <button class="quiet" type="button" id="import-help">Dove trovo i file che mi mancano?</button>
+</section>
 
 <section id="t-dati"><div id="personali"></div></section>
 
@@ -125,7 +48,16 @@
  <div id="eventi"></div>
 </section>
 
-<section id="t-riep"><h2>Riepilogo del fascicolo</h2><div id="summary"></div></section>
+<section id="t-riep"><h2>Il mio fascicolo</h2><div id="summary"></div></section>
+
+<section id="t-collettiva">
+ <div class="page-intro">
+  <h2>Condividi una copia</h2>
+  <p>Scegli cosa includere nella copia per il referente. La scarichi tu e decidi quando consegnarla.</p>
+ </div>
+ <p id="collective-status" role="status"></p>
+ <div id="collective-body"></div>
+</section>
 
 <section id="t-moduli">
  <h2>Generazione documenti</h2>
@@ -148,34 +80,67 @@
 
 <section id="t-salva">
  <h2>Salva e riprendi</h2>
- <p>Salva i dati in un file sul tuo dispositivo per riprenderli in seguito. Il file contiene anche la tua anagrafica e i dati degli eventi: conservalo con cura. I documenti allegati non sono inclusi, vanno ricaricati.</p>
- <button id="save" type="button">Salva su file</button>
- <label for="load">Carica un file salvato</label><input type="file" id="load" accept="application/json">
- <div class="err" id="load_err"></div>
+ <p>ZIP e JSON conservano anagrafica, eventi e allegati. Apri qui il file salvato per riprendere il lavoro. Conservalo in un luogo riservato.</p>
+ <button id="save" type="button">Salva fascicolo ZIP</button>
+ <button class="sec" id="save_json" type="button">Salva fascicolo JSON</button>
+ <label for="load">Apri un fascicolo ZIP o JSON</label><input type="file" id="load" accept=".zip,.json,application/zip,application/json">
+ <div class="hint" id="load_err" role="status"></div>
  <h2>Azzera</h2><button class="sec" id="reset" type="button">Cancella tutto da questa pagina</button>
 </section>
 
 </main>
-<footer>Strumento indipendente, non ufficiale e non collegato ad alcuna pubblica amministrazione. Dati e file restano sul tuo dispositivo.</footer>
+<footer>Uno strumento indipendente di Co.Tra.Pa.</footer>
 </div>
 <script src="src/pdf-lib.min.js"></script>
 <script src="src/jszip.min.js"></script>
 <script src="src/logic.js"></script>
+<script src="src/vendor/postal-mime.js"></script>
+<script src="src/vendor/tesseract.min.js"></script>
+<script src="src/documenti.js"></script>
+<script src="src/archivio.js"></script>
+<script src="src/anteprima-file.js"></script>
+<script src="src/aiuto-documenti.js"></script>
+<script src="src/importazione.js"></script>
+<script src="src/collettiva.js"></script>
 <script>
 "use strict";
 const C=Coesione, core=C.core;
 const $=s=>document.querySelector(s);
 function h(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k==="on")for(const[ev,fn]of Object.entries(v))e.addEventListener(ev,fn);else if(k==="text")e.textContent=v;else e.setAttribute(k,v);}for(const k of kids)e.append(k);return e;}
-const S={data:{},events:[],nextId:1,statusOverride:"",issues:[],docs:[],facts:"",factsEdited:false};
+const S={data:{},events:[],nextId:1,caseNumber:"",statusOverride:"",issues:[],docs:[],facts:"",factsEdited:false};
 const isoDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||"");
 const show=v=>isoDate(v)?v.split("-").reverse().join("/"):(v??"");
-const TABS=[["dati","1. Dati"],["doc","2. Eventi"],["riep","3. Riepilogo"],["moduli","4. Generazione documenti"],["salva","Salva"]];
+const TABS=[["importa","Carica"],["riep","Fascicolo"],["collettiva","Condividi"]];
+const TOOLS=[["doc","Correggi eventi"],["dati","Dati personali"],["moduli","Moduli e lettere"],["salva","Salva o apri"]];
+const PAGES=[...TABS,...TOOLS];
 function openTab(id){
- for(const[k]of TABS){$("#t-"+k).classList.toggle("on",k===id);$("#tab-"+k).classList.toggle("on",k===id);}
+ for(const [key] of PAGES){
+  const active=key===id;
+  $("#t-"+key).classList.toggle("on",active);
+  const tab=$("#tab-"+key);
+  if(active)tab.setAttribute("aria-current","page");
+  else tab.removeAttribute("aria-current");
+ }
  if(id==="doc")buildEvents();if(id==="riep")renderSummary();if(id==="moduli"){if(!S.factsEdited&&!S.facts)S.facts=draftFacts();$("#facts").value=S.facts;renderModuli();}
+ if(id==="importa")importFlow.render();
+ if(id==="collettiva")collective.render();
  window.scrollTo(0,0);
 }
-for(const[k,l]of TABS)$("#tabs").append(h("button",{id:"tab-"+k,type:"button",text:l,on:{click:()=>openTab(k)}}));
+for(const [key,label] of PAGES){
+ const tool=TOOLS.some(([id])=>id===key);
+ const button=h("button",{id:"tab-"+key,type:"button",text:label,"aria-controls":"t-"+key,on:{click:()=>{
+  $("#tools").open=false;
+  openTab(key);
+ }}});
+ if(tool)button.classList.add("quiet");
+ $(tool?"#tools-panel":"#tabs").append(button);
+}
+document.addEventListener("click",event=>{if(!$("#tools").contains(event.target))$("#tools").open=false;});
+$("#tools").addEventListener("keydown",event=>{
+ if(event.key!=="Escape")return;
+ $("#tools").open=false;
+ $("#tools summary").focus();
+});
 const realDate=v=>!!v&&!/non|verificare/i.test(v);
 const PROTO=[
  {k:"application_protocol",lab:"Protocollo della domanda",anchor:"Data della domanda: ",sec:"Domanda e stato",show:()=>true},
@@ -216,13 +181,16 @@ const EVT={
  riesame:{label:"Riesame",kind:"riesame",dl:"Data di presentazione",f:[]},
  rigetto_riesame:{label:"Rigetto del riesame",kind:"riscontro",dl:"Data di comunicazione",f:[["motivo","Motivo (come scritto nell'atto)","area"]]},
  pec:{label:"PEC",kind:"pec",dl:"Data di invio",f:[["sub","Tipo di PEC","select",PEC_SUB],["ente","Destinatario"],["oggetto","Oggetto / contenuto","area"]]},
+ ricevuta_pec:{label:"Ricevuta PEC",kind:"altro",dl:"Data della ricevuta",f:[["ente","Gestore"],["oggetto","Oggetto della ricevuta","area"]]},
  risposta:{label:"Risposta ricevuta",kind:"riscontro",dl:"Data della risposta",f:[["ente","Da chi"],["oggetto","Contenuto pertinente","area"]]},
  segnalazione:{label:"Segnalazione precedente (PETI, Punto Carta, Commissione)",kind:"precedente",dl:"Data della segnalazione",f:[["route","Strada","select",[["","— scegli —"],...ROUTES]],["esito","Esito","select",ESITI]]},
+ documento:{label:"Documento da classificare",kind:"altro",dl:"Data da verificare",f:[["oggetto","Nota sul documento","area"]]},
+ raccolta:{label:"Archivio di provenienza",kind:"altro",dl:"Data da verificare",f:[["oggetto","Nota sull’archivio","area"]]},
  altro:{label:"Altro evento",kind:"altro",dl:"Data",f:[["titolo","Titolo dell'evento"],["oggetto","Descrizione","area"]]},
 };
 const subLabel=v=>(PEC_SUB.find(x=>x[0]===v)||[])[1]||"";
 const routeLabel=v=>(ROUTES.find(x=>x[0]===v)||[])[1]||v||"";
-function evLabel(e){if(e.type==="pec")return"PEC"+(e.sub?" - "+subLabel(e.sub):"");if(e.type==="altro"&&e.titolo)return e.titolo;return EVT[e.type].label;}
+function evLabel(e){if(e.type==="pec")return"PEC"+(e.sub?" - "+subLabel(e.sub):"");if(e.type==="ricevuta_pec"&&e.mailStage)return"Ricevuta PEC · "+e.mailStage;if(e.type==="altro"&&e.titolo)return e.titolo;return EVT[e.type].label;}
 function defKind(e){if(e.type==="pec"){if(e.sub==="accesso")return"accesso";if(e.sub==="autotutela")return"autotutela";}return EVT[e.type].kind;}
 function evText(e){
  const p=e.protocol?` (prot. ${e.protocol})`:"",mot=e.motivo?` - motivo: «${e.motivo}»`:"";
@@ -247,7 +215,7 @@ function evText(e){
   case"pec":return`${evLabel(e)}${e.ente?" a "+e.ente:""}${e.oggetto?": "+e.oggetto:""}${p}`;
   case"risposta":return`Risposta ricevuta${e.ente?" da "+e.ente:""}${e.oggetto?": "+e.oggetto:""}${p}`;
   case"segnalazione":return`Segnalazione precedente: ${routeLabel(e.route)||"strada non indicata"}${e.protocol?` (rif. ${e.protocol})`:""}${e.esito?" - esito: "+e.esito:""}`;
-  default:return`${e.titolo||"Evento"}${e.oggetto?": "+e.oggetto:""}${p}`;
+  default:return`${evLabel(e)}${e.oggetto?": "+e.oggetto:""}${p}`;
  }
 }
 function deriveData(){
@@ -255,6 +223,8 @@ function deriveData(){
  const first=t=>ev.filter(e=>e.type===t).sort(by)[0],last=(t,f)=>ev.filter(e=>e.type===t&&(!f||f(e))).sort(by).pop();
  const set=(k,v)=>{if(v!==undefined&&v!==null&&String(v).trim()!=="")d[k]=typeof v==="string"?v.trim():v;};
  const dom=first("domanda");if(dom){set("application_number",dom.numero);set("office",dom.sede);set("application_date",dom.date);set("application_protocol",dom.protocol);}
+ if(!d.application_number)set("application_number",ev.find(e=>e.appNumber)?.appNumber);
+ if(!d.application_number)set("application_number",S.caseNumber);
  const rig=last("rigetto");if(rig){set("rejection_date",rig.date||"non so");set("reason",rig.motivo||"da verificare");set("rejection_protocol",rig.protocol);}
  const rie=last("riesame");if(rie){set("review_date",rie.date||"non so");set("review_protocol",rie.protocol);}
  const aut=last("pec",e=>e.sub==="autotutela");if(aut){set("autotutela_date",aut.date||"non so");set("autotutela_protocol",aut.protocol);}
@@ -267,21 +237,39 @@ function deriveData(){
  if(S.issues.length)d.issue=S.issues[0];
  S.data=d;
 }
+const communicationDateTypes=new Set(["rigetto","rigetto_riesame","notifica","accoglimento"]);
 function syncDocs(){
- for(const x of S.docs){if(!x.ev)continue;const e=S.events.find(y=>y.id===x.ev);if(!e)continue;
-  x.act_date=isoDate(e.date)?e.date:null;x.protocol=e.protocol||null;x.authority=e.ente||null;}
+ for(const x of S.docs){if(!x.ev||x.source==="importazione")continue;const e=S.events.find(y=>y.id===x.ev);if(!e)continue;
+  const date=isoDate(e.date)?e.date:null;
+  x.act_date=e.actDate||(communicationDateTypes.has(e.type)?null:date)||x.act_date||null;
+  x.notification_date=e.notificationDate||(communicationDateTypes.has(e.type)?date:null)||x.notification_date||null;
+  x.protocol=e.protocol||x.protocol||null;x.authority=e.ente||x.authority||null;}
 }
 function onEvents(rebuild){
  deriveData();syncDocs();
  if(!S.factsEdited)S.facts=draftFacts();
  if(rebuild)buildEvents();else renderCron();
 }
-function renderCron(){
- const c=document.getElementById("cron");if(!c)return;
+function renderCron(c=document.getElementById("cron")){
+ if(!c)return;
  const{ev,und}=chronology();c.innerHTML="";
  if(!ev.length&&!und.length){c.append(h("p",{class:"hint",text:"Aggiungi eventi: la cronologia si compone da sola."}));return;}
  for(const e of ev)c.append(h("div",{class:"cr"},h("b",{text:show(e.date)}),document.createTextNode("  "+e.text)));
  if(und.length){c.append(h("div",{class:"hint",text:"Senza data certa"}));for(const e of und)c.append(h("div",{class:"cr"},document.createTextNode((e.raw&&e.raw!=="-"?e.raw+"  ":"")+e.text)));}
+ const groups=new Map(), ids=new Set(), stages=[];
+ const countMail=(stage,reference,id)=>{
+  if(!stage)return;
+  const key=id&&stage+" "+id;
+  if(key&&ids.has(key))return;
+  if(key)ids.add(key);
+  stages.push(stage);
+  if(reference)groups.set(reference,[...(groups.get(reference)||[]),stage]);
+ };
+ for(const d of S.docs)countMail(d.mailStage,d.group,d.mailId);
+ for(const e of S.events)if(!S.docs.some(d=>d.ev===e.id&&d.mailStage===e.mailStage))countMail(e.mailStage,e.mailRef,e.mailId);
+ const counts = ["invio", "accettazione", "consegna", "anomalia", "protocollo", "riscontro"].map(kind => [kind,stages.filter(stage=>stage===kind).length]);
+ if(counts.some(([,count])=>count))c.append(h("p",{class:"hint",text:"Elementi PEC classificati: "+counts.map(([kind,count])=>kind+" "+count).join(" · ")}));
+ for(const [reference,steps] of groups)if(steps.length>1)c.append(h("p",{class:"hint",text:"PEC collegate · "+reference+" · "+steps.join(", ")}));
 }
 function evField(e,k,label,type,opts){
  const w=h("div"),id=`e${e.id}_${k}`,err=h("div",{class:"err"});w.append(h("label",{for:id,text:label}));let el;
@@ -296,22 +284,24 @@ function evField(e,k,label,type,opts){
 }
 function evFiles(e){
  const box=h("div"),mine=S.docs.filter(x=>x.ev===e.id);
- box.append(h("label",{text:"Documenti di questo evento (PDF, JPG o PNG, fino a 10 MB)"}));
+ box.append(h("label",{text:"Documenti di questo evento (PDF, JPG, PNG o EML, fino a 10 MB)"}));
  for(const d of mine){
   const sel=h("select",{"aria-label":"Tipo di documento"});for(const t of C.documentTypes)sel.append(new Option(t[1],t[0]));sel.value=d.kind;sel.addEventListener("change",()=>{d.kind=sel.value;});
   box.append(h("div",{class:"filerow"},h("span",{class:"hint",text:`${d.name} · ${(d.size/1024).toFixed(0)} KB · SHA-256 ${d.hash.slice(0,12)}…`}),sel,
+   h("button",{type:"button",class:"sec sm",text:"Apri file","aria-label":"Apri "+d.name,on:{click:()=>filePreview.show(d)}}),
    h("button",{type:"button",class:"sec sm",text:"Rimuovi file",on:{click:()=>{S.docs.splice(S.docs.indexOf(d),1);onEvents(true);}}})));
+  if(d.group)box.append(h("div",{class:"hint",text:"Riferimento PEC: "+d.group}));
  }
- const err=h("div",{class:"err"}),ok=h("input",{type:"checkbox",style:"width:auto"}),file=h("input",{type:"file",accept:"application/pdf,image/jpeg,image/png"});
+ const err=h("div",{class:"err"}),ok=h("input",{type:"checkbox",style:"width:auto"}),file=h("input",{type:"file",accept:".pdf,.jpg,.jpeg,.png,.eml"});
  file.addEventListener("change",async()=>{
   err.textContent="";const f=file.files[0];if(!f)return;
   try{
    if(!ok.checked)throw Error("Spunta prima la conferma di aver oscurato i dati superflui, poi scegli il file.");
    if(f.size>10485760)throw Error("Il file supera 10 MB.");
-   const bytes=new Uint8Array(await f.arrayBuffer()),type=sniff(bytes);
-   if(!type)throw Error("Formato non supportato: usa un PDF, JPG o PNG valido.");
+  const bytes=new Uint8Array(await f.arrayBuffer()),type=LetturaCoesione.format(bytes,f.name);
+  if(!type)throw Error("Formato non supportato: usa PDF, JPG, PNG o PEC EML.");
    const hash=await hex(bytes);if(S.docs.some(x=>x.hash===hash))throw Error("Questa copia è già stata aggiunta.");
-   S.docs.push({kind:defKind(e),act_date:isoDate(e.date)?e.date:null,notification_date:null,protocol:e.protocol||null,authority:e.ente||null,group:null,state:"ricevuto_da_verificare",name:f.name,type,size:bytes.length,hash,bytes,ev:e.id});
+   S.docs.push({kind:defKind(e),protocol:e.protocol||null,authority:e.ente||null,group:null,state:"ricevuto_da_verificare",name:f.name,type,size:bytes.length,hash,bytes,ev:e.id});
    onEvents(true);
   }catch(x){err.textContent=x.message;file.value="";}
  });
@@ -320,15 +310,31 @@ function evFiles(e){
 }
 const OPEN=new Set();
 function evCard(e){
- const T=EVT[e.type],card=h("div",{class:"card ev"}),body=h("div",{class:"evbody"});
+ const T=EVT[e.type],card=h("div",{class:"card ev",id:"evento-"+e.id}),body=h("div",{class:"evbody"});
  const arrow=h("span",{class:"arrow","aria-hidden":"true"});
  const tg=h("button",{type:"button",class:"evtoggle"},arrow,h("b",{class:"evname",text:evLabel(e)}));
  const setOpen=o=>{body.hidden=!o;tg.setAttribute("aria-expanded",o?"true":"false");arrow.textContent=o?"\u25BE":"\u25B8";if(o)OPEN.add(e.id);else OPEN.delete(e.id);};
  tg.addEventListener("click",()=>setOpen(body.hidden));
  card.append(h("div",{class:"row",style:"justify-content:space-between;align-items:center"},tg,
   h("button",{type:"button",class:"sec sm",text:"Rimuovi evento",on:{click:()=>{if(!confirm("Rimuovere questo evento e i suoi file?"))return;S.events=S.events.filter(x=>x!==e);S.docs=S.docs.filter(x=>x.ev!==e.id);OPEN.delete(e.id);onEvents(true);}}})),body);
+ if(e.type==="documento"){
+  const type=h("select",{id:"classificazione-"+e.id},new Option("Scegli una categoria",""));
+  for(const [code,item] of Object.entries(EVT))if(code!=="documento")type.append(new Option(item.label,code));
+  body.append(h("label",{for:type.id,text:"Categoria del documento"}),type,
+   h("button",{type:"button",class:"sec",text:"Assegna categoria",on:{click:()=>{
+    if(!type.value)return;
+    e.type=type.value;
+    if(e.type==="domanda"&&e.appNumber)e.numero=e.appNumber;
+    for(const doc of S.docs)if(doc.ev===e.id&&doc.kind==="altro")doc.kind=defKind(e);
+    onEvents(true);
+   }}}));
+ }
  for(const[k,l,t,o]of T.f.filter(f=>f[0]==="sub"||f[0]==="route"))body.append(evField(e,k,l,t,o));
  body.append(evField(e,"date",T.dl+" (GG/MM/AAAA, oppure «non so»)","date"));
+ if(e.sourceHash || e.actDate || e.notificationDate){
+  body.append(evField(e,"actDate","Data dell'atto (GG/MM/AAAA)","date"),evField(e,"notificationDate","Data di comunicazione (GG/MM/AAAA)","date"));
+ }
+ if(e.mailRef || e.mailStage)body.append(h("p",{class:"hint",text:[e.mailStage && "PEC: "+e.mailStage,e.mailRef && "Riferimento: "+e.mailRef].filter(Boolean).join(" · ")}));
  for(const[k,l,t,o]of T.f.filter(f=>f[0]!=="sub"&&f[0]!=="route"))body.append(evField(e,k,l,t,o));
  body.append(evField(e,"protocol",e.type==="segnalazione"?"Riferimento / numero di protocollo (qualsiasi testo)":"Numero di protocollo (qualsiasi testo, lascia vuoto se non c'è)","text"));
  body.append(evFiles(e));
@@ -376,9 +382,7 @@ function draftFacts(){
  if(d.latest_reply&&!/^nessuna risposta$/i.test(d.latest_reply))out.push(`Ultima risposta ricevuta: ${d.latest_reply}`);
  return out.join("\n\n");
 }
-const hex=async b=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b)),x=>x.toString(16).padStart(2,"0")).join("");
-function sniff(b){if(b[0]===37&&b[1]===80&&b[2]===68&&b[3]===70&&b[4]===45)return"application/pdf";if(b[0]===255&&b[1]===216&&b[2]===255)return"image/jpeg";
- if(b[0]===137&&b[1]===80&&b[2]===78&&b[3]===71&&b[4]===13&&b[5]===10&&b[6]===26&&b[7]===10)return"image/png";return"";}
+const hex=LetturaCoesione.hash;
 function priorParsed(){return{ok:S.events.filter(x=>x.type==="segnalazione"&&x.route).map(e=>({route:e.route,date:isoDate(e.date)?e.date:"",reference:e.protocol||null,outcome:e.esito||"ignoto",status:"riferito"}))};}
 const issueLabels=()=>S.issues.map(c=>core.fields.find(f=>f.k==="issue").choices.find(x=>x[1]===c)[0]);
 const variants=()=>(S.issues.length?S.issues:[S.data.issue]).map(i=>({...S.data,issue:i}));
@@ -390,6 +394,12 @@ function verifyBlock(){
  const ev=core.evaluate(S.data,S.docs),missing=[];
  for(const v of variants())for(const m of core.evaluate(v,S.docs).missing)if(!missing.includes(m))missing.push(m);
  const d=S.data,lines=[ev.chronology];
+ for(const event of S.events){
+  if(event.sourceHash && !S.docs.some(document=>document.hash===event.sourceHash))lines.push("• "+evLabel(event)+": recuperare la copia usata per l’importazione.");
+  if(communicationDateTypes.has(event.type) && !isoDate(event.date)) {
+   lines.push("• "+evLabel(event)+": verificare la data di comunicazione nei documenti.");
+  }
+ }
  if(d.naspi_request==="si"){
   lines.push("• Verificare data e ricevuta della richiesta NASpI/DIS-COLL (equivale alla DID)");
   if(isoDate(d.naspi_date)&&isoDate(d.business_start))lines.push(d.naspi_date<=d.business_start?"La richiesta NASpI/DIS-COLL risulta dichiarata prima o nello stesso giorno dell'avvio dell'attività.":"La richiesta NASpI/DIS-COLL risulta dichiarata dopo l'avvio dell'attività: verificare le date.");
@@ -420,12 +430,61 @@ for(const p of PROTO){
 }
 function renderSummary(){
  const box=$("#summary");box.textContent="";
- if(!S.data.application_number){box.append(h("p",{class:"hint",text:"Compila prima gli eventi nella scheda «2. Eventi»: serve almeno la domanda con il suo numero."}));return;}
+ if(!S.docs.length&&!S.events.length){
+  box.append(h("div",{class:"card"},h("p",{text:"Aggiungi qualche file per iniziare il tuo fascicolo."}),
+   h("button",{type:"button",text:"Carica i file",on:{click:()=>openTab("importa")}})),documentHelp.render());
+  return;
+ }
+ const caseInfo=h("div",{},h("h3",{text:S.data.application_number?"Domanda "+S.data.application_number:"Documenti in ordine"}),
+  h("p",{class:"hint",text:S.docs.length===1?"1 documento nel fascicolo":S.docs.length+" documenti nel fascicolo"}));
+ const heading=h("div",{class:"card case-heading"},caseInfo);
+ if(!S.events.some(event=>event.numero||event.appNumber)){
+  const number=h("input",{id:"fascicolo-numero",maxlength:"80",autocomplete:"off"});
+  number.value=S.caseNumber;
+  caseInfo.append(h("details",{},h("summary",{text:S.caseNumber?"Modifica il numero":"Aggiungi il numero della domanda"}),
+   h("label",{for:number.id,text:"Numero sulla ricevuta INPS"}),number,
+   h("button",{type:"button",class:"sec",text:"Salva il numero",on:{click:()=>{S.caseNumber=number.value.trim();onEvents(false);renderSummary();}}})));
+ }
+ const controls=h("div",{class:"toolbar"});
+ controls.append(h("button",{type:"button",text:"Salva il fascicolo",on:{click:()=>$("#save").click()}}),
+  h("button",{type:"button",class:"sec",text:"Scarica PDF",on:{click:()=>run(async()=>download(await makeDossier(),"fascicolo.pdf"))}}),
+  h("button",{type:"button",class:"quiet",text:"Aggiungi file",on:{click:()=>openTab("importa")}}));
+ heading.append(controls);box.append(heading);
+ const timeline=h("div",{class:"card"});renderCron(timeline);
+ const timelinePanel=h("div",{},h("h3",{text:"Cosa è successo"}),timeline);
+ const inventory=h("div",{},h("h3",{text:"I tuoi file"}));
+ box.append(h("div",{class:"fascicolo-grid"},timelinePanel,inventory));
+ const groups=new Map();
+ for(const document of S.docs){
+  const event=S.events.find(item=>item.id===document.ev);
+  const label=event?evLabel(event):"Documenti da controllare";
+  if(!groups.has(label))groups.set(label,[]);
+  groups.get(label).push({document,event});
+ }
+ if(!groups.size)inventory.append(h("p",{class:"hint",text:"Qui trovi i file che aggiungi al fascicolo."}));
+ for(const [label,entries] of groups){
+  const group=h("details",{class:"card inventory-group"},h("summary",{text:label+" ("+entries.length+")"}));
+  entries.sort((a,b)=>(a.event?.date||"9999").localeCompare(b.event?.date||"9999"));
+  const list=h("ul");
+  for(const {document,event} of entries){
+   const detail=[document.name,document.parentName&&"da "+document.parentName,show(event?.date),document.protocol,document.reviewState].filter(Boolean).join(" · ");
+   const row=h("li",{},h("span",{text:detail}),
+    h("div",{class:"toolbar"},h("button",{type:"button",class:"sec sm",text:"Apri file","aria-label":"Apri "+document.name,on:{click:()=>filePreview.show(document)}})));
+   if(event)row.append(" ",h("button",{type:"button",class:"sec sm",text:event.type==="documento"?"Classifica":"Controlla",on:{click:()=>{
+    OPEN.add(event.id);openTab("doc");$("#evento-"+event.id)?.scrollIntoView({block:"start"});
+   }}}));
+   list.append(row);
+  }
+  group.append(list);inventory.append(group);
+ }
+ box.append(documentHelp.render());
+ const verification=h("details",{class:"card"},h("summary",{text:"Dati e verifiche della pratica"}));
+ box.append(verification);
  const dash=t=>String(t).replace(/\s[—–]\s/g,", ").replace(/[—–]/g,"-");
  const BADGE={"da acquisire":["b-warn","Da acquisire"],"se pertinente":["b-mute","Se pertinente"],"acquisito":["b-ok","Acquisito"],"allegato":["b-ok","Allegato"]};
  const blocks=summaryText(true).split("\n\n").filter(x=>x.trim()&&x.trim()!=="Riepilogo del fascicolo");
- const card=(title,cls)=>{const c=h("div",{class:"rs "+(cls||"")});c.append(h("h3",{text:title}));box.append(c);return c;};
- let proofs=null,cur=null;
+ const card=(title,cls)=>{const c=h("div",{class:"rs "+(cls||"")});c.append(h("h3",{text:title}));verification.append(c);return c;};
+ let proofs=null;
  for(const b of blocks){
   const L=b.split("\n"),title=L[0],rest=L.slice(1);
   if(title==="Prove del fascicolo"){proofs=card("Prove del fascicolo");continue;}
@@ -452,7 +511,10 @@ function renderSummary(){
   if(items)c.append(items);
  }
  const n2=priorParsed().ok.length;
- if(n2)box.append(h("div",{class:"chips"},h("span",{class:"chip",text:"Precedenti segnalazioni riferite: "+n2})));
+ if(n2)verification.append(h("div",{class:"chips"},h("span",{class:"chip",text:"Precedenti segnalazioni riferite: "+n2})));
+ box.append(h("div",{class:"card fascicolo-share"},h("div",{},h("h3",{text:"Vuoi unirti a un’azione collettiva?"}),
+  h("p",{class:"hint",text:"Tieni il fascicolo per te e prepara una copia con i soli dati che scegli."})),
+  h("button",{type:"button",text:"Prepara una copia",on:{click:()=>openTab("collettiva")}})));
 }
 const clean=s=>String(s??"").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[^\x09\x0A\x20-\x7E\xA0-\xFF€•]/g,"?");
 const {PDFDocument,StandardFonts,rgb}=PDFLib;
@@ -500,11 +562,17 @@ async function newDoc(title,label){const doc=await PDFDocument.create();doc.setT
  return{doc,w:new Writer(doc,{r:await doc.embedFont(StandardFonts.Helvetica),b:await doc.embedFont(StandardFonts.HelveticaBold),m:await doc.embedFont(StandardFonts.Courier)},label||title)};}
 function download(bytes,name){const a=h("a",{href:URL.createObjectURL(new Blob([bytes],{type:"application/pdf"})),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
 const today=()=>new Date().toLocaleDateString("it-IT");
-function needNumber(){if(!S.data.application_number)throw Error("Inserisci prima il numero della domanda (scheda «2. Eventi», evento «Domanda Decreto Coesione»).");}
+function needNumber(){if(!S.data.application_number)throw Error("Inserisci il numero della domanda nella scheda «Il mio fascicolo».");}
 function chronology(){
  const ev=[],und=[];
  const add=(date,text,src)=>{(isoDate(date)?ev:und).push({date:isoDate(date)?date:"",raw:date||"",text,src});};
- for(const e of S.events){const files=S.docs.filter(d=>d.ev===e.id).map(d=>d.name);add(e.date,evText(e),"evento"+(files.length?" - allegati: "+files.join(", "):""));}
+ for(const e of S.events){
+  if(e.type==="documento"||e.type==="raccolta")continue;
+  const documents=S.docs.filter(d=>d.ev===e.id);
+  const source=documents.some(d=>d.hash===e.sourceHash)?"Ricavato dalla copia":
+   documents.length?"Dichiarato con copie da verificare":"Dichiarato";
+  add(e.date,evText(e),source+(documents.length?" · "+documents.map(d=>d.name).join(", "):""));
+ }
  ev.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0);
  return{ev,und};
 }
@@ -516,7 +584,8 @@ function chronologyLines(w){
  w.table(["Data","Evento","Fonte"],rows,[68,270,145]);
 }
 async function makeDossier(){
- needNumber();const{doc,w}=await newDoc("Fascicolo Coesione","Fascicolo Decreto Coesione, domanda "+S.data.application_number);
+ if(!S.docs.length&&!S.events.length)throw Error("Carica almeno un documento o aggiungi un evento.");
+ const{doc,w}=await newDoc("Fascicolo Coesione","Fascicolo Decreto Coesione"+(S.data.application_number?", domanda "+S.data.application_number:""));
  const d=S.data,st=d.status?core.fields.find(f=>f.k==="status").choices.find(c=>c[1]===d.status)?.[0]:"";
  w.h1("Fascicolo Decreto Coesione");
  w.quote("Generato il "+today()+" da dati inseriti dal titolare.");
@@ -526,14 +595,25 @@ async function makeDossier(){
  chronologyLines(w);
  w.h2("Sintesi dei fatti");
  for(const p of (S.facts||"-").split(/\n\s*\n/))w.para(p.trim());
+ w.h2("Dati da verificare");
+ for(const line of verifyBlock().split("\n").slice(1))if(line.trim())w.para(line.trim());
  w.h2("Documenti allegati ("+S.docs.length+")");
  if(!S.docs.length)w.para("Nessuna copia allegata.");
- else w.table(["N.","Tipo","File e impronta SHA-256","Protocollo"],S.docs.map((a,i)=>[String(i+1),C.documentLabel(a.kind),{t:a.name,sub:a.hash},a.protocol||""]),[26,120,250,87]);
+ else w.table(["N.","Tipo","File e impronta SHA-256","Protocollo"],S.docs.map((a,i)=>[String(i+1),C.documentLabel(a.kind),{t:a.name,sub:[a.hash,a.parentName&&"Da "+a.parentName,a.reviewState].filter(Boolean).join(" · ")},a.protocol||""]),[26,120,250,87]);
+ if(S.docs.some(document=>!["application/pdf","image/png","image/jpeg"].includes(document.type))) {
+  w.para("Le PEC EML e gli altri formati sono elencati nell’inventario. Lo ZIP e il JSON conservano gli originali.");
+ }
  w.finish();
  for(const a of S.docs){
-  if(a.type==="application/pdf"){const src=await PDFDocument.load(a.bytes);for(const p of await doc.copyPages(src,src.getPageIndices()))doc.addPage(p);}
-  else{const img=a.type==="image/png"?await doc.embedPng(a.bytes):await doc.embedJpg(a.bytes);const s=Math.min(555/img.width,802/img.height,1);
-   doc.addPage([595.28,841.89]).drawImage(img,{x:20,y:841.89-20-img.height*s,width:img.width*s,height:img.height*s});}
+  if(!["application/pdf","image/png","image/jpeg"].includes(a.type))continue;
+  try{
+   if(a.type==="application/pdf"){const src=await PDFDocument.load(a.bytes);for(const p of await doc.copyPages(src,src.getPageIndices()))doc.addPage(p);}
+   else{const img=a.type==="image/png"?await doc.embedPng(a.bytes):await doc.embedJpg(a.bytes);const s=Math.min(555/img.width,802/img.height,1);
+    doc.addPage([595.28,841.89]).drawImage(img,{x:20,y:841.89-20-img.height*s,width:img.width*s,height:img.height*s});}
+  }catch{
+   const page=doc.addPage([595.28,841.89]);
+   page.drawText(clean("Copia non incorporabile nel PDF. Apri lo ZIP per recuperare il file."),{x:36,y:780,size:12});
+  }
  }
  return doc.save();
 }
@@ -584,36 +664,118 @@ function writeMarkdown(w,text){
 async function makeLetter(def){needNumber();const{doc,w}=await newDoc(def.titolo,def.titolo+", domanda "+S.data.application_number);
  writeMarkdown(w,letterText(def));w.finish();return doc.save();}
 let toastT;function say(t,err){const m=$("#toast");m.textContent=t;m.className="on"+(err?" err":"");clearTimeout(toastT);toastT=setTimeout(()=>{m.className="";},err?9000:3500);}
-async function run(fn){try{say("Genero...");await fn();say("Fatto: file generato (controlla i download del browser).");}catch(e){console.error(e);say("Errore: "+(e.message||e),true);if(/numero della domanda/.test(e.message))openTab("doc");}}
+async function run(fn){try{say("Genero...");await fn();say("Fatto: file generato (controlla i download del browser).");}catch(e){console.error(e);say("Errore: "+(e.message||e),true);if(/numero della domanda/.test(e.message))openTab("riep");}}
 $("#facts").addEventListener("input",e=>{const old=S.facts;S.facts=e.target.value;S.factsEdited=true;if(typeof onFactsChanged==="function")onFactsChanged(old);});
 $("#regen").addEventListener("click",()=>{const old=S.facts;S.factsEdited=false;S.facts=draftFacts();$("#facts").value=S.facts;if(typeof onFactsChanged==="function")onFactsChanged(old);});
 $("#mk_dossier").addEventListener("click",()=>run(async()=>download(await makeDossier(),"fascicolo.pdf")));
-$("#save").addEventListener("click",()=>{
- const out={app:"coesione-locale",version:2,saved_at:new Date().toISOString(),anagrafica:Object.fromEntries(ANAG.map(k=>[k,M[k]])),events:S.events,nextId:S.nextId,statusOverride:S.statusOverride,issues:S.issues,facts:S.facts,factsEdited:S.factsEdited,
-  documents:S.docs.map(({bytes,...rest})=>rest)};
- const a=h("a",{href:URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})),download:"fascicolo-coesione.json"});
+function saveBlob(blob,name){
+ const a=h("a",{href:URL.createObjectURL(blob),download:name});
  document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
+}
+function fascicoloData(){
+ return {saved_at:new Date().toISOString(),anagrafica:Object.fromEntries(ANAG.map(k=>[k,M[k]])),events:S.events,
+  caseNumber:S.caseNumber,statusOverride:S.statusOverride,issues:S.issues,facts:S.facts,factsEdited:S.factsEdited,collettiva:S.collettiva,campiModuli:saveCampiModuli()};
+}
+$("#save").addEventListener("click",()=>run(async()=>{
+ saveBlob(await ArchivioCoesione.save(fascicoloData(),S.docs),"fascicolo-coesione.zip");
+}));
+$("#save_json").addEventListener("click",()=>run(async()=>{
+ saveBlob(ArchivioCoesione.saveJson(fascicoloData(),S.docs),"fascicolo-coesione.json");
+}));
+
+function addImported(item,values){
+ if(S.docs.some(document=>document.hash===item.hash))throw Error("Questa copia è già stata aggiunta.");
+ const number=values.numero.trim();
+ const identifiers=new Set([S.caseNumber,...S.events.flatMap(event=>[event.numero,event.appNumber])].filter(Boolean).map(value=>value.toUpperCase()));
+ if(number && identifiers.size && !identifiers.has(number.toUpperCase())) {
+  throw Error("Questo numero appartiene a un altro fascicolo. Salva il fascicolo in corso e apri una pratica separata.");
+ }
+ const linked=S.events.find(event=>String(event.id)===values.target);
+ if(values.target && !linked)throw Error("L’evento scelto non è più presente.");
+ const type=linked?.type||(values.type==="pec"&&values.mailStage==="riscontro"?"risposta":values.type);
+ const mailStage=values.mailStage||(type==="protocollo"?"protocollo":type==="risposta"?"riscontro":"");
+ const mailRef=item.mail?.reference || item.mail?.id || "";
+ const date=["documento","raccolta"].includes(type)?"":communicationDateTypes.has(type)
+  ? values.notificationDate || ""
+  : values.eventDate || values.actDate || values.notificationDate || "";
+ const event=linked||{id:S.nextId,type,date,appNumber:number,actDate:values.actDate,notificationDate:values.notificationDate,
+  protocol:values.protocol.trim(),ente:values.ente.trim(),motivo:values.motivo.trim(),oggetto:values.oggetto.trim(),
+  mailStage,mailRef,mailId:item.mail?.id||"",sourceHash:item.hash,...(type==="domanda"?{numero:number,sede:values.sede.trim()}:{}),
+  ...(type==="pec"?{sub:values.sub}:{}),
+  ...(type==="cpi"?{dis_da:values.dis_da,dis_a:values.dis_a,esito:values.dis_da&&values.dis_a?"disponibile":""}:{}),
+  ...(type==="altro" && mailStage?{titolo:"Ricevuta PEC: "+mailStage}:{})};
+ const kind=mailStage==="accettazione"?"pec-accettazione":mailStage==="consegna"?"pec-consegna":defKind(event);
+ if(!linked){S.nextId++;S.events.push(event);}
+ S.docs.push({kind,act_date:values.actDate||null,notification_date:values.notificationDate||null,protocol:values.protocol.trim()||null,
+  authority:values.ente.trim()||null,group:mailRef||linked?.mailRef||null,mailStage,mailId:item.mail?.id||"",state:"ricevuto_da_verificare",source:"importazione",
+  parentName:item.parentName,reviewState:item.container?"Contiene gli originali":item.unread||!item.text.trim()?"Da leggere":
+   item.partial?"Lettura parziale":item.suggestion.conflicts.some(field=>!values[field])?"Dati da verificare":"",
+  name:item.name,type:item.type,size:item.bytes.byteLength,hash:item.hash,bytes:item.bytes,ev:event.id});
+ if(type==="documento")OPEN.add(event.id);
+}
+const filePreview=inizializzaAnteprimaFile({h,saveBlob});
+const documentHelp=inizializzaAiutoDocumenti({h,coesione:C,state:S,variants,addFiles:()=>openTab("importa"),saveBlob});
+const importFlow=inizializzaImportazione({h,types:EVT,state:S,add:addImported,refresh:()=>onEvents(true),openFascicolo:()=>openTab("riep"),showDate:show,viewFile:filePreview.show});
+$("#import-help").addEventListener("click",()=>{
+ openTab("riep");
+ const help=$("#recupero-file");
+ help.open=true;
+ help.scrollIntoView({block:"start"});
+ help.querySelector("summary").focus();
 });
+function shareDraft(){
+ const events=S.events.filter(event=>!["documento","raccolta","altro","dichiarazione"].includes(event.type))
+  .sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999"));
+ const brief=event=>{
+  const label=event.type==="pec"&&event.sub?subLabel(event.sub):EVT[event.type].label;
+  return [isoDate(event.date)?show(event.date):"",label].filter(Boolean).join(" · ");
+ };
+ const lines=new Set(events.map(brief));
+ const remedies=new Set(events.filter(event=>["riesame","rimedio","segnalazione"].includes(event.type) ||
+  event.type==="pec"&&["accesso","sostitutivo","autotutela","sollecito"].includes(event.sub)).map(brief));
+ return {problem:issueLabels().join(", ").slice(0,300),
+  facts:[...lines].slice(0,20).join("\n").slice(0,3000),remedies:[...remedies].slice(0,12).join("\n").slice(0,1200)};
+}
+const collective=inizializzaCollettiva({h,state:S,saveBlob,routeNames:Object.fromEntries(ROUTES.filter(([key])=>key!=="ignoto")),
+ eventLabels:Object.fromEntries(core.fields.find(field=>field.k==="status").choices.map(([label,code])=>[code,label])),
+ personal:()=>M,shareDraft,openFascicolo:()=>openTab("riep")});
+
 $("#load").addEventListener("change",async e=>{
- const err=$("#load_err");err.textContent="";
- try{const j=JSON.parse(await e.target.files[0].text());if(j.app!=="coesione-locale"||!Array.isArray(j.events))throw Error("File non riconosciuto (serve un file salvato da questa versione).");
+ const err=$("#load_err"),file=e.target.files[0];err.textContent="";
+ if(!file)return;
+ if(S.events.length && !confirm("Aprire questo fascicolo sostituisce quello in questa scheda. Hai già salvato il lavoro in corso?")){e.target.value="";return;}
+ e.target.disabled=true;
+ try{const {data:j,documents,missing}=await ArchivioCoesione.load(file);
   const events=[];let maxId=0;
-  for(const x of j.events){if(!x||typeof x!=="object"||!EVT[x.type])continue;
-   const ev={id:Number.isInteger(x.id)&&x.id>0?x.id:++maxId,type:x.type};maxId=Math.max(maxId,ev.id);
-   for(const[k,v]of Object.entries(x))if(!["id","type"].includes(k)&&typeof v==="string")ev[k]=v.replace(/\u0000/g,"").slice(0,2000);
+  const ids=new Set();
+  for(const x of j.events){if(!x||typeof x!=="object"||!Object.hasOwn(EVT,x.type))continue;
+   const ev={id:Number.isSafeInteger(x.id)&&x.id>0?x.id:++maxId,type:x.type};maxId=Math.max(maxId,ev.id);
+   if(ids.has(ev.id))throw Error("Il fascicolo contiene eventi con identificativi duplicati.");
+   ids.add(ev.id);
+   const fields=new Set(["date","protocol","actDate","notificationDate","appNumber","mailStage","mailRef","mailId","sourceHash",...EVT[x.type].f.map(([key])=>key)]);
+   for(const[k,v]of Object.entries(x))if(fields.has(k)&&typeof v==="string")ev[k]=v.replace(/\u0000/g,"").slice(0,2000);
    events.push(ev);}
-  if(j.anagrafica&&typeof j.anagrafica==="object"){for(const k of ANAG)if(typeof j.anagrafica[k]==="string")M[k]=j.anagrafica[k].replace(/\u0000/g,"").slice(0,500);renderPersonali();}
-  S.events=events;S.nextId=maxId+1;S.statusOverride=j.statusOverride==="accolta"?"accolta":"";S.docs=[];
+  if(documents.some(document=>!ids.has(document.ev)))throw Error("Un allegato non è collegato a un evento del fascicolo.");
+  for(const k of ANAG)M[k]=typeof j.anagrafica?.[k]==="string"?j.anagrafica[k].replace(/\u0000/g,"").slice(0,500):DEFAULT_MODULI[k];
+  restoreCampiModuli(j.campiModuli);
+  renderPersonali();
+  S.events=events;S.nextId=maxId+1;S.caseNumber=typeof j.caseNumber==="string"?j.caseNumber.slice(0,80).trim():"";
+  S.statusOverride=j.statusOverride==="accolta"?"accolta":"";S.docs=documents;
+  S.collettiva=j.collettiva;
   setIssues(Array.isArray(j.issues)?j.issues.filter(x=>typeof x==="string"):[]);
   S.facts=String(j.facts||"");S.factsEdited=!!j.factsEdited;
+  OPEN.clear();importFlow.reset();
   onEvents(true);
-  say("Fascicolo caricato: "+S.events.length+" eventi. I documenti non sono inclusi: ricaricali negli eventi.");err.style.color="";err.textContent="Dati caricati. I documenti non sono inclusi: ricaricali negli eventi della scheda «2. Eventi»"+(j.documents?.length?` (erano ${j.documents.length}).`:".");
- }catch(x){err.style.color="#b00";err.textContent="Errore: "+x.message;say("Errore nel caricamento: "+x.message,true);}
+  openTab("riep");err.className="hint";
+  const summary="Fascicolo caricato: "+events.length+" eventi e "+documents.length+" allegati.";
+  err.textContent=summary+(missing?" Il vecchio JSON riporta "+missing+" allegati da ricaricare.":"");
+  say(err.textContent);
+ }catch(x){err.className="err";err.textContent="Errore: "+x.message;say("Errore nel caricamento: "+x.message,true);}
+ finally {e.target.disabled=false;e.target.value="";}
 });
 $("#top_load").addEventListener("click",()=>$("#load").click());
-$("#top_save").addEventListener("click",()=>$("#save").click());
 $("#reset").addEventListener("click",()=>{if(confirm("Cancellare tutti i dati da questa pagina?")){location.reload();}});
-deriveData();openTab("dati");
+deriveData();openTab("importa");
 </script>
 <script src="src/modelli.bundle.js"></script>
 <script src="src/moduli.js"></script>

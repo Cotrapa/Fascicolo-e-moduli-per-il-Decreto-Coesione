@@ -9,26 +9,40 @@
 ## Funzionalità
 
 - Anagrafica di chi presenta.
+- Caricamento in blocco di documenti dalla scheda **Carica**. Il browser legge PDF, scansioni JPG/PNG/WebP, PEC EML, DOCX, TXT, HTML e XML. L’app apre anche i file inclusi in uno ZIP e conserva l’archivio di provenienza. I formati non riconosciuti, come P7M e MSG, restano come originali da leggere o classificare. Limiti: 100 file per volta, 10 MB per file, 64 MB per fascicolo.
+- L’app propone categoria, date, ente, protocollo e numero della domanda quando presenti. Una sola conferma può fascicolare il gruppo. Le proposte restano correggibili e i file che citano altre domande rimangono in revisione.
+- **Il mio fascicolo** mostra cronologia, inventario per categoria e dati da controllare. Il PDF è disponibile anche mentre si cerca il numero di domanda. Dal fascicolo si può preparare una scheda da proporre al referente. L’utente sceglie la strada e ogni copia da condividere.
+- **Apri file** mostra nel browser PDF, immagini, testo delle PEC e dei documenti supportati, oltre all’elenco dei file in uno ZIP. Per ogni formato puoi scaricare l’originale. I file firmati o senza anteprima restano nell’inventario.
+- **Da recuperare e istruzioni** indica le copie pertinenti che mancano e come ottenerle. Per le PEC inviate distingue originale, accettazione, consegna e protocollo dell’ente. **Fatti aiutare a cercare i documenti** contiene il prompt copiabile per ChatGPT o Claude. L’utente accede personalmente a MyINPS e consegna le copie. L’agente organizza gli atti e può consultare in sola lettura le fonti che autorizzano l’accesso.
 - Eventi della pratica (domanda, NASpI/DIS-COLL, CPI, rigetto, riesame, PEC, risposte e altri), ognuno con data, protocollo e documenti allegati.
 - Cronologia e riepilogo generati in automatico.
 - Moduli ufficiali compilati (Punto Carta FSE+ e Commissione europea).
 - Richieste all'INPS: aggiornamento, riesame, autotutela, accesso agli atti, sollecito, potere sostitutivo.
 - Fascicolo PDF completo con cronologia, sintesi e allegati.
-- Salvataggio e caricamento della pratica in un file JSON (`fascicolo-test.json` è un esempio con dati fittizi).
+- Conservazione di anagrafica, eventi, campi dei moduli e allegati in un fascicolo ZIP. I precedenti JSON restano leggibili.
+- Schede autorizzate per PETI, Punto Carta FSE+ e Commissione europea. Il referente importa schede e ritiri e genera la bozza per la strada selezionata.
 
 ## Eseguirlo in locale
 
-Apri `index.html` nel browser. Non serve installare nulla.
+Per usare anche PDF e OCR, apri la cartella da un piccolo server statico locale, per esempio `python -m http.server 8000 --bind 127.0.0.1`, poi apri `http://127.0.0.1:8000`. I lettori e il dizionario italiano sono inclusi nel progetto. Aprire direttamente `index.html` consente di usare i campi manuali, mentre l’accesso ai lettori dipende dalle regole del browser per i file locali.
 
-Se modifichi i modelli in `modelli/`, rigenera il file incorporato con `node tools/build-modelli.mjs`.
+Se modifichi i modelli in `modelli/`, rigenera il file incorporato con `npm run build:modelli`. Per rigenerare i lettori usa `npm ci` e `npm run build:lettori`.
 
 ## Provarlo con i dati di esempio
 
-1. Apri `index.html`.
-2. Premi **Carica fascicolo salvato** in alto e scegli `fascicolo-test.json`.
+1. Apri l’app nel browser.
+2. Premi **Apri fascicolo salvato** in alto e scegli `fascicolo-test.json`.
 3. Il file contiene un'anagrafica e 21 eventi fittizi (prefisso `EX`): guarda le schede Eventi, Riepilogo e Generazione documenti.
 
-I documenti allegati non sono nel file: si ricaricano a mano negli eventi.
+**Salva fascicolo ZIP** e **Salva fascicolo JSON** conservano anche i file che aggiungi. Lo ZIP contiene copie consultabili direttamente. Il JSON incorpora le stesse copie in Base64, una codifica dei file in testo. I vecchi JSON, incluso l’esempio, restano importabili. Se mancano le copie, l’app indica quante ricaricare. Il PDF elenca le PEC EML e segnala i dati da verificare.
+
+## Verifica delle bozze collettive
+
+1. Apri **Bozze collettive**, scegli la strada e scrivi i fatti da condividere. Controlla il testo e seleziona solo copie già oscurate. Esporta la scheda autorizzata e salva il fascicolo personale ZIP. Il fascicolo conserva la chiave necessaria per esportare un ritiro successivo. Condividi con il referente solo la scheda autorizzata.
+2. Il referente importa le schede, apre i casi e controlla i fatti e le copie. Conferma quelli da usare ed esporta la bozza per la strada selezionata. Il registro ZIP conserva le scelte ricevute.
+3. Per ritirare una scelta, esporta il ritiro per la stessa strada e consegnalo al referente. Importando il ritiro, il referente esclude il caso dalle nuove bozze. Gestisce a parte le copie già distribuite e verifica eventuali ritiri prima di condividere il dossier.
+
+Con i file di prova, verifica che una consegna PEC resti distinta da una risposta, che gli allegati mantengano le stesse impronte dopo la riapertura dello ZIP e che un ritiro prevalga anche se si ricarica una scelta precedente. I testi prodotti sono bozze da rivedere con chi presenta.
 
 ## Collabora
 
