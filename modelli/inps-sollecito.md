@@ -12,7 +12,7 @@ Con riferimento alla mia domanda di Incentivo Decreto Coesione n. {{numero}}{{#s
 
 {{/se}}{{#se data_rigetto}}Ricordo che il rigetto è stato comunicato il {{data_rigetto}}{{#se protocollo_rigetto}} (protocollo {{protocollo_rigetto}}){{/se}} e che restano da chiarire i punti sollevati.
 
-{{/se}}Chiedo una risposta scritta entro {{termine}} giorni dal ricevimento di questa comunicazione. In mancanza, mi riservo di rivolgermi al titolare del potere sostitutivo e di valutare gli altri rimedi disponibili.
+{{/se}}Chiedo una risposta scritta{{#se termine}} entro {{termine}} giorni dal ricevimento di questa comunicazione{{/se}}. Mi riservo di valutare i rimedi disponibili.
 
 ## Comunicazioni già inviate
 

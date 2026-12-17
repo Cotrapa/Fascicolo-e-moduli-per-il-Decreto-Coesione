@@ -6,11 +6,11 @@ Al titolare del potere sostitutivo
 {{#se ente}}{{ente}}
 {{/se}}INPS
 
-Ai sensi dell'articolo 2, comma 9-bis, della legge 7 agosto 1990, n. 241, chiedo l'intervento del titolare del potere sostitutivo per la mia domanda di Incentivo Decreto Coesione n. {{numero}}{{#se data_domanda}}, presentata il {{data_domanda}}{{/se}}{{#se protocollo_domanda}} (protocollo {{protocollo_domanda}}){{/se}}.
+Ai sensi dell'articolo 2, comma 9-ter, della legge 7 agosto 1990, n. 241, chiedo l'intervento del titolare del potere sostitutivo per la mia domanda di Incentivo Decreto Coesione n. {{numero}}{{#se data_domanda}}, presentata il {{data_domanda}}{{/se}}{{#se protocollo_domanda}} (protocollo {{protocollo_domanda}}){{/se}}.
 
 ## Motivo
 
-{{#se motivo_istanza}}{{motivo_istanza}}{{/se}}{{#non motivo_istanza}}L'ufficio competente non ha risposto, nei termini, alle mie comunicazioni sulla pratica.{{/non}}
+{{#se motivo_istanza}}{{motivo_istanza}}{{/se}}{{#non motivo_istanza}}[Indica il procedimento, la data da cui decorre il termine e come hai verificato che il termine è scaduto.]{{/non}}
 
 ## Comunicazioni già inviate
 

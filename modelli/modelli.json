@@ -5,7 +5,7 @@
  "documenti": [
   {"id":"punto","gruppo":"Moduli ufficiali","titolo":"Reclamo al Punto Carta FSE+","descrizione":"Modulo ufficiale del Ministero del Lavoro (.docx), compilato dai tuoi dati","tipo":"docx","file":"punto-carta-fse.docx","compilatore":"punto","scarica":"reclamo-punto-carta-FSE.docx"},
   {"id":"comm","gruppo":"Moduli ufficiali","titolo":"Denuncia alla Commissione europea","descrizione":"Modulo ufficiale in italiano (.docx), compilato dai tuoi dati","tipo":"docx","file":"commissione-europea.docx","compilatore":"commissione","scarica":"denuncia-commissione-europea.docx"},
-  {"id":"pet","gruppo":"Moduli ufficiali","titolo":"Petizione al Parlamento europeo","descrizione":"Si presenta solo online: qui trovi il testo da incollare","tipo":"guida"},
+  {"id":"pet","gruppo":"Moduli ufficiali","titolo":"Petizione al Parlamento europeo","descrizione":"Sintesi per preparare una petizione da presentare online o per posta","tipo":"guida"},
   {"id":"inps-aggiornamento","gruppo":"Richieste all'INPS","titolo":"Aggiornamento sull'istruttoria","descrizione":"Chiede lo stato della pratica, i documenti acquisiti e l'ufficio responsabile","tipo":"lettera","file":"inps-aggiornamento.md","scarica":"inps-aggiornamento.pdf",
    "campi":[{"k":"ente","label":"Struttura o sede destinataria","hint":"(facoltativo)"},{"k":"termine","label":"Risposta richiesta entro (giorni)","hint":"(facoltativo)","tipo":"numero"}]},
   {"id":"inps-riesame","gruppo":"Richieste all'INPS","titolo":"Riesame del rigetto","descrizione":"Istanza di riesame con cronologia dei fatti","tipo":"lettera","file":"inps-riesame.md","scarica":"inps-riesame.pdf",
@@ -15,9 +15,9 @@
   {"id":"inps-accesso-atti","gruppo":"Richieste all'INPS","titolo":"Accesso agli atti","descrizione":"Richiesta di copia degli atti del procedimento (L. 241/1990)","tipo":"lettera","file":"inps-accesso-atti.md","scarica":"inps-accesso-atti.pdf",
    "campi":[{"k":"ente","label":"Struttura o sede destinataria","hint":"(facoltativo)"},{"k":"atti_extra","label":"Altro atto richiesto","hint":"(facoltativo)"},{"k":"interesse","label":"Motivo dell'interesse","tipo":"testo","hint":"(facoltativo: se vuoto si usa un testo standard)"}]},
   {"id":"inps-sollecito","gruppo":"Richieste all'INPS","titolo":"Sollecito e diffida","descrizione":"Sollecita una risposta rimasta senza riscontro","tipo":"lettera","file":"inps-sollecito.md","scarica":"inps-sollecito.pdf",
-   "campi":[{"k":"ente","label":"Struttura o sede destinataria","hint":"(facoltativo)"},{"k":"rif_precedente","label":"Comunicazione a cui si riferisce","hint":"(facoltativo: data e protocollo)"},{"k":"termine","label":"Risposta richiesta entro (giorni)","tipo":"numero","predefinito":"15"}]},
+   "campi":[{"k":"ente","label":"Struttura o sede destinataria","hint":"(facoltativo)"},{"k":"rif_precedente","label":"Comunicazione a cui si riferisce","hint":"(facoltativo: data e protocollo)"},{"k":"termine","label":"Entro quanti giorni chiedi una risposta?","hint":"(facoltativo)","tipo":"numero"}]},
   {"id":"inps-potere-sostitutivo","gruppo":"Richieste all'INPS","titolo":"Potere sostitutivo","descrizione":"Istanza al titolare del potere sostitutivo per mancata risposta","tipo":"lettera","file":"inps-potere-sostitutivo.md","scarica":"inps-potere-sostitutivo.pdf",
-   "campi":[{"k":"ente","label":"Titolare del potere sostitutivo o sede","hint":"(facoltativo)"},{"k":"motivo_istanza","label":"Motivo dell'istanza","tipo":"testo","hint":"(facoltativo: se vuoto si usa un testo standard)"},{"k":"allegati","label":"Allegati","hint":"(facoltativo, elenco in una riga)"}]},
+   "campi":[{"k":"ente","label":"Titolare del potere sostitutivo o sede","hint":"(da verificare)"},{"k":"motivo_istanza","label":"Motivo dell'istanza e verifica del termine","tipo":"testo"},{"k":"allegati","label":"Allegati","hint":"(facoltativo, elenco in una riga)"}]},
   {"id":"dossier","gruppo":"Fascicolo","titolo":"Fascicolo completo","descrizione":"PDF con cronologia, sintesi, elenco e copie degli allegati","tipo":"fascicolo"}
  ]
 }

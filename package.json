@@ -3,6 +3,14 @@
  "private": true,
  "description": "Fascicolo e moduli Decreto Coesione (webapp statica)",
  "scripts": {
-  "build:modelli": "node tools/build-modelli.mjs"
+  "build:modelli": "node tools/build-modelli.mjs",
+  "build:lettori": "node tools/build-lettori.mjs"
+ },
+ "devDependencies": {
+  "@tesseract.js-data/ita": "1.0.0",
+  "esbuild": "0.28.2",
+  "pdfjs-dist": "6.5.438",
+  "postal-mime": "4.2.1",
+  "tesseract.js": "7.0.0"
  }
 }
